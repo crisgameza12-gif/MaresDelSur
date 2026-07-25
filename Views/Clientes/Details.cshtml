@@ -1,0 +1,215 @@
+﻿@model MaresdelSurWeb.Cliente
+
+@{
+    ViewBag.Title = "Detalles del Cliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #f1f1f1;
+    }
+
+    .contenedor-detalles {
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .card-detalles {
+        background: #141824;
+        border: 1px solid #ffca28;
+        border-radius: 20px;
+        padding: 35px 40px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .header-detalles {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 15px;
+    }
+
+        .header-detalles h2 {
+            color: #ffca28;
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+    .btn-volver {
+        color: #a0aabe;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: color 0.2s;
+    }
+
+        .btn-volver:hover {
+            color: #ffca28;
+        }
+
+    /* Grid de Información */
+    .detalles-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .detalle-item {
+        background: #0d111a;
+        border: 1px solid #2a2f3d;
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+        .detalle-item.full-width {
+            grid-column: span 2;
+        }
+
+    .detalle-label {
+        font-size: 12px;
+        color: #a0aabe;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .detalle-valor {
+        font-size: 16px;
+        color: #fff;
+        font-weight: 500;
+        word-break: break-word;
+    }
+
+    /* Badges */
+    .badge-estado {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-block;
+        width: fit-content;
+    }
+
+    .badge-activo {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-inactivo {
+        background: rgba(239, 68, 68, 0.15);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    /* Acciones inferiores */
+    .detalles-footer {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #2a2f3d;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .btn-editar-accion {
+        background: linear-gradient(135deg, #ffca28 0%, #ffa000 100%);
+        color: #000;
+        padding: 12px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        transition: all 0.2s;
+    }
+
+        .btn-editar-accion:hover {
+            background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
+            transform: translateY(-2px);
+        }
+
+    .btn-cancelar {
+        background: #2a2f3d;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+</style>
+
+<div class="contenedor-detalles">
+    <div class="card-detalles">
+
+        <div class="header-detalles">
+            <h2>👁️ Detalles del Cliente</h2>
+            <a href="@Url.Action("Index")" class="btn-volver">⬅ Volver a la Lista</a>
+        </div>
+
+        <div class="detalles-grid">
+            <div class="detalle-item">
+                <span class="detalle-label">Cédula</span>
+                <span class="detalle-valor" style="color: #ffca28; font-weight: 700;">@Html.DisplayFor(model => model.Cedula)</span>
+            </div>
+
+            <div class="detalle-item">
+                <span class="detalle-label">Nombre Completo</span>
+                <span class="detalle-valor">@Html.DisplayFor(model => model.Nombre) @Html.DisplayFor(model => model.Apellidos)</span>
+            </div>
+
+            <div class="detalle-item">
+                <span class="detalle-label">Teléfono</span>
+                <span class="detalle-valor">@(string.IsNullOrEmpty(Model.Telefono) ? "-" : Model.Telefono)</span>
+            </div>
+
+            <div class="detalle-item">
+                <span class="detalle-label">Correo Electrónico</span>
+                <span class="detalle-valor">@Html.DisplayFor(model => model.Correo)</span>
+            </div>
+
+            <div class="detalle-item full-width">
+                <span class="detalle-label">Dirección</span>
+                <span class="detalle-valor">@(string.IsNullOrEmpty(Model.Direccion) ? "Sin dirección especificada" : Model.Direccion)</span>
+            </div>
+
+            <div class="detalle-item">
+                <span class="detalle-label">Fecha de Registro</span>
+                <span class="detalle-valor">@(Model.FechaRegistro != null ? Model.FechaRegistro.ToString("dd/MM/yyyy") : "-")</span>
+            </div>
+
+            <div class="detalle-item">
+                <span class="detalle-label">Estado</span>
+                <div>
+                    @if (Model.Estado)
+                    {
+                        <span class="badge-estado badge-activo">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge-estado badge-inactivo">Inactivo</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="detalles-footer">
+            <a href="@Url.Action("Index")" class="btn-cancelar">Volver</a>
+            <a href="@Url.Action("Edit", new { id = Model.IdCliente })" class="btn-editar-accion">✏️ Editar Cliente</a>
+        </div>
+
+    </div>
+</div>

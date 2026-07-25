@@ -1,0 +1,593 @@
+﻿@model IEnumerable<MaresdelSurWeb.Cliente>
+
+@{
+    ViewBag.Title = "Gestión de Clientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #f1f1f1;
+    }
+
+    .contenedor-principal {
+        max-width: 1250px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    /* --- HERO CALL TO ACTION (Sensación de Registro) --- */
+    .hero-registro {
+        background: linear-gradient(135deg, #141824 0%, #0d111a 100%);
+        border: 1px solid #ffca28;
+        border-radius: 20px;
+        padding: 35px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(255, 202, 40, 0.08);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-registro::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,202,40,0.05) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+        }
+
+    .hero-texto h2 {
+        color: #ffca28;
+        margin: 0 0 10px 0;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-texto p {
+        color: #a0aabe;
+        margin: 0;
+        font-size: 16px;
+        max-width: 600px;
+    }
+
+    .btn-trigger-modal {
+        background: linear-gradient(135deg, #ffca28 0%, #ffa000 100%);
+        color: #000;
+        padding: 16px 32px;
+        border-radius: 12px;
+        font-weight: 700;
+        border: none;
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 6px 20px rgba(255, 160, 0, 0.3);
+    }
+
+        .btn-trigger-modal:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 160, 0, 0.45);
+            background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
+        }
+
+    /* --- CONTROLES Y BUSCADOR --- */
+    .controles-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        gap: 15px;
+    }
+
+    .busqueda-wrapper {
+        position: relative;
+        flex-grow: 1;
+        max-width: 400px;
+    }
+
+    .input-busqueda {
+        width: 100%;
+        padding: 12px 18px 12px 42px;
+        border: 1px solid #2a2f3d;
+        border-radius: 12px;
+        background: #141824;
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+        .input-busqueda:focus {
+            border-color: #ffca28;
+            box-shadow: 0 0 12px rgba(255, 202, 40, 0.2);
+        }
+
+    .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+    }
+
+    /* --- TABLA --- */
+    .tabla-contenedor {
+        background: #141824;
+        border-radius: 16px;
+        border: 1px solid #2a2f3d;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .table-custom {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .table-custom th {
+            background: #1c2234;
+            color: #ffca28;
+            padding: 18px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 2px solid #2a2f3d;
+        }
+
+        .table-custom td {
+            padding: 16px 18px;
+            border-bottom: 1px solid #1f2537;
+            color: #d1d5db;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .table-custom tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+            .table-custom tbody tr:hover {
+                background-color: #1a2030;
+            }
+
+    /* Badges */
+    .badge-estado {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-activo {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-inactivo {
+        background: rgba(239, 68, 68, 0.15);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    /* Acciones */
+    .acciones {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .btn-accion {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .btn-editar {
+        background: rgba(59, 130, 246, 0.15);
+        color: #60a5fa;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+        .btn-editar:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+    .btn-detalles {
+        background: rgba(255, 202, 40, 0.15);
+        color: #ffca28;
+        border: 1px solid rgba(255, 202, 40, 0.3);
+    }
+
+        .btn-detalles:hover {
+            background: #ffca28;
+            color: black;
+        }
+
+    .btn-eliminar {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+        .btn-eliminar:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+    /* --- MODAL INTERACTIVA DE REGISTRO CON SCROLL --- */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(6px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        padding: 20px; /* Margen de seguridad para pantallas pequeñas */
+    }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+    .modal-card {
+        background: #141824;
+        border: 1px solid #ffca28;
+        border-radius: 20px;
+        width: 100%;
+        max-width: 650px;
+        max-height: 85vh; /* Limita la altura al 85% de la pantalla */
+        overflow-y: auto; /* Permite el scroll cuando el contenido excede el tamaño */
+        padding: 30px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        transform: translateY(-20px) scale(0.95);
+        transition: all 0.3s ease;
+    }
+
+        /* Scrollbar Estilizado para la Modal */
+        .modal-card::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-card::-webkit-scrollbar-track {
+            background: #0d111a;
+            border-radius: 10px;
+        }
+
+        .modal-card::-webkit-scrollbar-thumb {
+            background: #ffca28;
+            border-radius: 10px;
+        }
+
+            .modal-card::-webkit-scrollbar-thumb:hover {
+                background: #ffd54f;
+            }
+
+    .modal-overlay.active .modal-card {
+        transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 15px;
+    }
+
+        .modal-header h3 {
+            color: #ffca28;
+            margin: 0;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+    .btn-cerrar-modal {
+        background: transparent;
+        border: none;
+        color: #a0aabe;
+        font-size: 24px;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+        .btn-cerrar-modal:hover {
+            color: #fff;
+        }
+
+    /* Formulario Grid dentro de la Modal */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            color: #a0aabe;
+            font-weight: 600;
+        }
+
+    .form-control-custom {
+        background: #0d111a;
+        border: 1px solid #2a2f3d;
+        border-radius: 10px;
+        padding: 12px;
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+        .form-control-custom:focus {
+            border-color: #ffca28;
+        }
+
+    .modal-footer {
+        margin-top: 25px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .btn-cancelar {
+        background: #2a2f3d;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .btn-guardar {
+        background: #ffca28;
+        color: #000;
+        padding: 12px 28px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        transition: background 0.2s;
+    }
+
+        .btn-guardar:hover {
+            background: #ffd54f;
+        }
+</style>
+
+<div class="contenedor-principal">
+
+    <!-- 1. BANNER CALL-TO-ACTION QUE INVITA A REGISTRAR -->
+    <div class="hero-registro">
+        <div class="hero-texto">
+            <h2>✨ Registro & Gestión de Clientes</h2>
+            <p>Mantén tu base de datos al día. Añade nuevos clientes al instante con nuestro formulario interactivo.</p>
+        </div>
+        <button type="button" class="btn-trigger-modal" onclick="abrirModal()">
+            <span>➕ Registrar Nuevo Cliente</span>
+        </button>
+    </div>
+
+    <!-- 2. CONTROLES Y BÚSQUEDA -->
+    <div class="controles-bar">
+        <div class="busqueda-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="inputBuscar" class="input-busqueda" placeholder="Buscar por cédula o nombre..." onkeyup="filtrarTabla()" />
+        </div>
+    </div>
+
+    <!-- 3. TABLA DE CLIENTES -->
+    <div class="tabla-contenedor">
+        <table class="table-custom" id="tablaClientes">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Cedula)</th>
+                    <th>Cliente</th>
+                    <th>@Html.DisplayNameFor(model => model.Telefono)</th>
+                    <th>@Html.DisplayNameFor(model => model.Correo)</th>
+                    <th>@Html.DisplayNameFor(model => model.Direccion)</th>
+                    <th>Registro</th>
+                    <th>@Html.DisplayNameFor(model => model.Estado)</th>
+                    <th style="text-align: center;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong style="color: #ffca28;">@Html.DisplayFor(modelItem => item.Cedula)</strong></td>
+                            <td>
+                                <span style="font-weight: 600; color: #fff;">
+                                    @Html.DisplayFor(modelItem => item.Nombre) @Html.DisplayFor(modelItem => item.Apellidos)
+                                </span>
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Correo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
+                            <td>
+                                @(item.FechaRegistro != null ? item.FechaRegistro.ToString("dd/MM/yyyy") : "-")
+                            </td>
+                            <td>
+                                @if (item.Estado)
+                                {
+                                    <span class="badge-estado badge-activo">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-estado badge-inactivo">Inactivo</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="acciones">
+                                    <a href="@Url.Action("Edit", "Clientes", new { id = item.IdCliente })" class="btn-accion btn-editar" title="Editar">✏️</a>
+                                    <a href="@Url.Action("Details", "Clientes", new { id = item.IdCliente })" class="btn-accion btn-detalles" title="Detalles">👁️</a>
+                                    <a href="@Url.Action("Delete", "Clientes", new { id = item.IdCliente })" class="btn-accion btn-eliminar" title="Eliminar">🗑️</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 50px; color: #a0aabe;">
+                            <p style="font-size: 18px; margin-bottom: 15px;">Aún no tienes clientes registrados.</p>
+                            <button type="button" class="btn-trigger-modal" onclick="abrirModal()">
+                                🚀 Registrar Primer Cliente
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- 4. MODAL POP-UP PARA REGISTRO INTERACTIVO -->
+<div class="modal-overlay" id="modalRegistro">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3>📝 Registrar Nuevo Cliente</h3>
+            <button class="btn-cerrar-modal" onclick="cerrarModal()">&times;</button>
+        </div>
+
+        @using (Html.BeginForm("Create", "Clientes", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Cédula</label>
+                    <input type="text" name="Cedula" class="form-control-custom" placeholder="Ej: 118230456" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" name="Nombre" class="form-control-custom" placeholder="Nombre del cliente" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Apellidos</label>
+                    <input type="text" name="Apellidos" class="form-control-custom" placeholder="Apellidos" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" name="Telefono" class="form-control-custom" placeholder="8888-8888" />
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Correo Electrónico</label>
+                    <input type="email" name="Correo" class="form-control-custom" placeholder="correo@ejemplo.com" required />
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Dirección</label>
+                    <input type="text" name="Direccion" class="form-control-custom" placeholder="Dirección exacta" />
+                </div>
+
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select name="Estado" class="form-control-custom">
+                        <option value="true">Activo</option>
+                        <option value="false">Inactivo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                <button type="submit" class="btn-guardar">Guardar Cliente</button>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    // Control de la Modal Interactiva
+    function abrirModal() {
+        document.getElementById("modalRegistro").classList.add("active");
+    }
+
+    function cerrarModal() {
+        document.getElementById("modalRegistro").classList.remove("active");
+    }
+
+    // Cerrar al hacer clic fuera de la tarjeta
+    window.onclick = function (event) {
+        var modal = document.getElementById("modalRegistro");
+        if (event.target == modal) {
+            cerrarModal();
+        }
+    }
+
+    // Buscador interactivo en tiempo real
+    function filtrarTabla() {
+        var input = document.getElementById("inputBuscar");
+        var filter = input.value.toLowerCase();
+        var table = document.getElementById("tablaClientes");
+        var tr = table.getElementsByTagName("tr");
+
+        for (var i = 1; i < tr.length; i++) {
+            var tdCedula = tr[i].getElementsByTagName("td")[0];
+            var tdNombre = tr[i].getElementsByTagName("td")[1];
+
+            if (tdCedula || tdNombre) {
+                var txtCedula = tdCedula.textContent || tdCedula.innerText;
+                var txtNombre = tdNombre.textContent || tdNombre.innerText;
+
+                if (txtCedula.toLowerCase().indexOf(filter) > -1 || txtNombre.toLowerCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+</script>

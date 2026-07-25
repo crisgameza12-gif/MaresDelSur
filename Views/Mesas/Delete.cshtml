@@ -1,0 +1,166 @@
+﻿@model MaresdelSurWeb.Mesa
+
+@{
+    ViewBag.Title = "Eliminar Mesa";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .contenedor {
+        max-width: 650px;
+        margin: 50px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 25px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        text-align: center;
+        color: #ff4d4d;
+        margin-bottom: 10px;
+        font-size: 40px;
+    }
+
+    .subtitulo {
+        text-align: center;
+        color: #cfcfcf;
+        margin-bottom: 30px;
+        font-style: italic;
+    }
+
+    .advertencia {
+        background: rgba(229, 57, 53, 0.15);
+        border: 1px solid #E53935;
+        color: #ff8a80;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 500;
+    }
+
+    .detalle-item {
+        background: #2b2b2b;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .label-detalle {
+        color: #FFD54A;
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .valor-detalle {
+        color: white;
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .libre {
+        color: #00ff66;
+        font-weight: bold;
+    }
+
+    .ocupada {
+        color: #ff4d4d;
+        font-weight: bold;
+    }
+
+    .botones {
+        margin-top: 35px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .btnEliminar {
+        background: #E53935;
+        color: white;
+        padding: 14px 35px;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 16px;
+        transition: .3s;
+    }
+
+        .btnEliminar:hover {
+            background: #c62828;
+        }
+
+    .btnCancelar {
+        background: #555;
+        color: white;
+        text-decoration: none;
+        padding: 14px 35px;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 16px;
+        transition: .3s;
+        display: inline-block;
+    }
+
+        .btnCancelar:hover {
+            background: #777;
+        }
+</style>
+
+<div class="contenedor">
+
+    <h2>🗑️ Eliminar Mesa</h2>
+
+    <p class="subtitulo">
+        ¿Está seguro de que desea eliminar permanentemente esta mesa?
+    </p>
+
+    <div class="advertencia">
+        ⚠️ Esta acción no se puede deshacer. Los datos de la mesa serán removidos del sistema.
+    </div>
+
+    <div class="detalle-item">
+        <span class="label-detalle">Número de Mesa:</span>
+        <span class="valor-detalle">Mesa #@Model.NumeroMesa</span>
+    </div>
+
+    <div class="detalle-item">
+        <span class="label-detalle">Capacidad:</span>
+        <span class="valor-detalle">@Model.Capacidad Personas</span>
+    </div>
+
+    <div class="detalle-item">
+        <span class="label-detalle">Estado Actual:</span>
+        <span class="valor-detalle">
+            @if (Model.Estado != null && Model.Estado.Trim() == "Disponible")
+            {
+                <span class="libre">🟢 Disponible</span>
+            }
+            else
+            {
+                <span class="ocupada">🔴 @Model.Estado</span>
+            }
+        </span>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.IdMesa)
+
+        <div class="botones">
+            <input type="submit" value="Sí, Eliminar Mesa" class="btnEliminar" />
+            @Html.ActionLink("Cancelar", "Index", "Mesas", null, new { @class = "btnCancelar" })
+        </div>
+    }
+
+</div>

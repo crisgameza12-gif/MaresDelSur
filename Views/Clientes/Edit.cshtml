@@ -1,0 +1,267 @@
+﻿@model MaresdelSurWeb.Cliente
+
+@{
+    ViewBag.Title = "Editar Cliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #f1f1f1;
+    }
+
+    .contenedor-editar {
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    /* --- TARJETA DEL FORMULARIO --- */
+    .card-editar {
+        background: #141824;
+        border: 1px solid #ffca28;
+        border-radius: 20px;
+        padding: 35px 40px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .header-editar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 15px;
+    }
+
+        .header-editar h2 {
+            color: #ffca28;
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+    .btn-volver {
+        color: #a0aabe;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.2s;
+    }
+
+        .btn-volver:hover {
+            color: #ffca28;
+        }
+
+    /* --- GRID Y CAMPOS DEL FORMULARIO --- */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+    .control-label-custom {
+        font-size: 13px;
+        color: #a0aabe;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-control-custom {
+        background: #0d111a;
+        border: 1px solid #2a2f3d;
+        border-radius: 10px;
+        padding: 12px 15px;
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+        .form-control-custom:focus {
+            border-color: #ffca28;
+            box-shadow: 0 0 8px rgba(255, 202, 40, 0.2);
+        }
+
+        .form-control-custom[readonly] {
+            background: #181d2b;
+            color: #6c757d;
+            cursor: not-allowed;
+            border-color: #222736;
+        }
+
+    /* Checkbox / Switch personalizado */
+    .checkbox-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #0d111a;
+        border: 1px solid #2a2f3d;
+        border-radius: 10px;
+        padding: 12px 15px;
+        cursor: pointer;
+    }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #ffca28;
+            cursor: pointer;
+        }
+
+        .checkbox-container span {
+            font-size: 14px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+    /* --- BOTONES DE ACCIÓN --- */
+    .form-footer {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #2a2f3d;
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+    }
+
+    .btn-cancelar {
+        background: #2a2f3d;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: background 0.2s;
+        display: inline-block;
+    }
+
+        .btn-cancelar:hover {
+            background: #3a4154;
+            color: #fff;
+        }
+
+    .btn-guardar {
+        background: linear-gradient(135deg, #ffca28 0%, #ffa000 100%);
+        color: #000;
+        padding: 12px 28px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 14px;
+        transition: all 0.2s;
+        box-shadow: 0 4px 15px rgba(255, 160, 0, 0.2);
+    }
+
+        .btn-guardar:hover {
+            background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 160, 0, 0.35);
+        }
+
+    .text-danger {
+        color: #ef4444;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+</style>
+
+<div class="contenedor-editar">
+    <div class="card-editar">
+
+        <div class="header-editar">
+            <h2>✏️ Editar Cliente</h2>
+            <a href="@Url.Action("Index")" class="btn-volver">⬅ Volver a la Lista</a>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @* Llaves y datos que no se deben alterar *@
+            @Html.HiddenFor(model => model.IdCliente)
+            @Html.HiddenFor(model => model.FechaRegistro)
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="control-label-custom">Cédula</label>
+                    @Html.EditorFor(model => model.Cedula, new { htmlAttributes = new { @class = "form-control-custom", placeholder = "Ej: 118230456" } })
+                    @Html.ValidationMessageFor(model => model.Cedula, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label-custom">Nombre</label>
+                    @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control-custom", placeholder = "Nombre" } })
+                    @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label-custom">Apellidos</label>
+                    @Html.EditorFor(model => model.Apellidos, new { htmlAttributes = new { @class = "form-control-custom", placeholder = "Apellidos" } })
+                    @Html.ValidationMessageFor(model => model.Apellidos, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label-custom">Teléfono</label>
+                    @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control-custom", placeholder = "8888-8888" } })
+                    @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="control-label-custom">Correo Electrónico</label>
+                    @Html.EditorFor(model => model.Correo, new { htmlAttributes = new { @class = "form-control-custom", placeholder = "correo@ejemplo.com" } })
+                    @Html.ValidationMessageFor(model => model.Correo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="control-label-custom">Dirección</label>
+                    @Html.EditorFor(model => model.Direccion, new { htmlAttributes = new { @class = "form-control-custom", placeholder = "Dirección exacta" } })
+                    @Html.ValidationMessageFor(model => model.Direccion, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label-custom">Fecha de Registro</label>
+                    <input type="text" class="form-control-custom" value="@(Model.FechaRegistro != null ? Model.FechaRegistro.ToString("dd/MM/yyyy") : "-")" readonly />
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label-custom">Estado del Cliente</label>
+                    <label class="checkbox-container">
+                        @Html.EditorFor(model => model.Estado)
+                        <span>Cliente Activo</span>
+                    </label>
+                    @Html.ValidationMessageFor(model => model.Estado, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <a href="@Url.Action("Index")" class="btn-cancelar">Cancelar</a>
+                <button type="submit" class="btn-guardar">💾 Guardar Cambios</button>
+            </div>
+        }
+    </div>
+</div>

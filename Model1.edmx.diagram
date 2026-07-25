@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9ba88095200642e597afc006b8327a8d" Name="Diagram1">
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Bitacora" Width="1.5" PointX="3" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Categoria" Width="1.5" PointX="3.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Cliente" Width="1.5" PointX="0.75" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.DetallePedido" Width="1.5" PointX="8.25" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Factura" Width="1.5" PointX="3" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Inventario" Width="1.5" PointX="8.25" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Mesa" Width="1.5" PointX="3.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.MetodosPago" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Pedido" Width="1.5" PointX="6" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Plato" Width="1.5" PointX="6" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Reservacione" Width="1.5" PointX="6" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Role" Width="1.5" PointX="1.5" PointY="14.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MaresDelSurDBModel.Usuario" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Bitacora_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Platos_Categorias" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Factura_Cliente" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Pedido_Cliente" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Reserva_Cliente" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_DetallePedido_Pedido" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_DetallePedido_Plato" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Factura_MetodoPago" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Factura_Pedido" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Factura_Usuario" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Inventario_Plato" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Pedido_Mesa" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Reserva_Mesa" ManuallyRouted="false" />
+        <AssociationConnector Association="MaresDelSurDBModel.FK_Usuarios_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

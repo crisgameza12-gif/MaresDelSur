@@ -1,0 +1,174 @@
+﻿@model IEnumerable<MaresdelSurWeb.Mesa>
+
+@{
+    ViewBag.Title = "Gestión de Mesas";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .contenedor {
+        max-width: 1200px;
+        margin: 40px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        color: #FFD54A;
+        text-align: center;
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .subtitulo {
+        text-align: center;
+        color: #d6d6d6;
+        margin-bottom: 35px;
+        font-style: italic;
+    }
+
+    .btnNueva {
+        display: inline-block;
+        background: #FFD54A;
+        color: #111;
+        text-decoration: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-weight: bold;
+        margin-bottom: 25px;
+        transition: .3s;
+    }
+
+        .btnNueva:hover {
+            background: #ffe57f;
+            transform: translateY(-3px);
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #FFD54A;
+    }
+
+        thead th {
+            color: #111;
+            padding: 16px;
+            text-align: center;
+        }
+
+    tbody tr {
+        background: #2b2b2b;
+        transition: .3s;
+    }
+
+        tbody tr:hover {
+            background: #363636;
+        }
+
+    tbody td {
+        color: white;
+        text-align: center;
+        padding: 15px;
+        border-bottom: 1px solid #444;
+    }
+
+    .libre {
+        color: #00ff66;
+        font-weight: bold;
+    }
+
+    .ocupada {
+        color: #ff4d4d;
+        font-weight: bold;
+    }
+
+    .acciones a {
+        text-decoration: none;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 8px;
+        margin: 0 3px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .editar {
+        background: #2196F3;
+    }
+
+    .detalle {
+        background: #4CAF50;
+    }
+
+    .eliminar {
+        background: #E53935;
+    }
+
+    .acciones a:hover {
+        opacity: .85;
+    }
+</style>
+
+<div class="contenedor">
+
+    <h2>🪑 Gestión de Mesas</h2>
+
+    <p class="subtitulo">
+        Administración de las mesas del Restaurante Mares del Sur
+    </p>
+
+    <p>
+        @Html.ActionLink("+ Nueva Mesa", "Create", null, new { @class = "btnNueva" })
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Número de Mesa</th>
+                <th>Capacidad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumeroMesa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Capacidad) Personas
+                    </td>
+                    <td>
+                        @if (item.Estado != null && item.Estado.Trim() == "Disponible")
+                        {
+                            <span class="libre">🟢 Disponible</span>
+                        }
+                        else
+                        {
+                            <span class="ocupada">🔴 @item.Estado</span>
+                        }
+                    </td>
+                    <td class="acciones">
+                        @Html.ActionLink("✏ Editar", "Edit", new { id = item.IdMesa }, new { @class = "editar" })
+                        @Html.ActionLink("👁 Detalles", "Details", new { id = item.IdMesa }, new { @class = "detalle" })
+                        @Html.ActionLink("🗑 Eliminar", "Delete", new { id = item.IdMesa }, new { @class = "eliminar" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

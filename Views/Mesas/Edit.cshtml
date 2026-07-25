@@ -1,0 +1,189 @@
+﻿@model MaresdelSurWeb.Mesa
+
+@{
+    ViewBag.Title = "Editar Mesa";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .contenedor {
+        max-width: 650px;
+        margin: 50px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 25px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        text-align: center;
+        color: #FFD54A;
+        margin-bottom: 10px;
+        font-size: 40px;
+    }
+
+    .subtitulo {
+        text-align: center;
+        color: #cfcfcf;
+        margin-bottom: 35px;
+        font-style: italic;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    label {
+        color: #FFD54A;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    input[type=text],
+    input[type=number] {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: #2b2b2b;
+        color: white;
+        font-size: 16px;
+    }
+
+    .switch {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+        .switch input {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+    .estado {
+        color: white;
+        font-size: 18px;
+    }
+
+    .botones {
+        margin-top: 35px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .btnGuardar {
+        background: #FFD54A;
+        color: black;
+        padding: 14px 35px;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 17px;
+        transition: .3s;
+    }
+
+        .btnGuardar:hover {
+            background: #ffe57f;
+        }
+
+    .btnCancelar {
+        background: #555;
+        color: white;
+        text-decoration: none;
+        padding: 14px 35px;
+        border-radius: 10px;
+        font-weight: bold;
+        display: inline-block;
+        transition: .3s;
+    }
+
+        .btnCancelar:hover {
+            background: #777;
+        }
+</style>
+
+<div class="contenedor">
+
+    <h2>✏️ Editar Mesa #@Model.NumeroMesa</h2>
+
+    <p class="subtitulo">
+        Actualice la información de la mesa seleccionada.
+    </p>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @* Guardamos el ID principal de la mesa para el UPDATE *@
+        @Html.HiddenFor(model => model.IdMesa)
+
+        <div class="form-group">
+            <label>Número de Mesa</label>
+            @Html.TextBoxFor(model => model.NumeroMesa, new { @type = "number", required = "required" })
+            @Html.ValidationMessageFor(model => model.NumeroMesa, "", new { @style = "color: #ff4d4d;" })
+        </div>
+
+        <div class="form-group">
+            <label>Capacidad (Personas)</label>
+            @Html.TextBoxFor(model => model.Capacidad, new { @type = "number", required = "required" })
+            @Html.ValidationMessageFor(model => model.Capacidad, "", new { @style = "color: #ff4d4d;" })
+        </div>
+
+        <div class="form-group">
+            <label>Estado</label>
+            <div class="switch">
+                <input type="checkbox" id="chkEstado">
+                <span id="textoEstado" class="estado">🟢 Disponible</span>
+            </div>
+            @Html.HiddenFor(model => model.Estado, new { id = "Estado" })
+        </div>
+
+        <div class="botones">
+            <input type="submit" value="Actualizar Mesa" class="btnGuardar" />
+            @Html.ActionLink("Cancelar", "Index", "Mesas", null, new { @class = "btnCancelar" })
+        </div>
+    }
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var hiddenEstado = document.getElementById("Estado");
+        var chkEstado = document.getElementById("chkEstado");
+        var textoEstado = document.getElementById("textoEstado");
+
+        // Evaluamos el valor que viene desde el servidor
+        var valorActual = hiddenEstado.value ? hiddenEstado.value.trim() : "Disponible";
+
+        if (valorActual === "Disponible") {
+            chkEstado.checked = true;
+            textoEstado.innerHTML = "🟢 Disponible";
+            hiddenEstado.value = "Disponible";
+        } else {
+            chkEstado.checked = false;
+            textoEstado.innerHTML = "🔴 Ocupada";
+            hiddenEstado.value = "Ocupada";
+        }
+
+        // Listener para los cambios del usuario
+        chkEstado.addEventListener("change", function () {
+            if (this.checked) {
+                hiddenEstado.value = "Disponible";
+                textoEstado.innerHTML = "🟢 Disponible";
+            } else {
+                hiddenEstado.value = "Ocupada";
+                textoEstado.innerHTML = "🔴 Ocupada";
+            }
+        });
+    });
+</script>
