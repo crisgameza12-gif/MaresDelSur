@@ -118,10 +118,47 @@ namespace MaresdelSurWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
-            Cliente cliente = db.Clientes.Find(id);
-            db.Clientes.Remove(cliente);
-            db.SaveChanges();
-            return RedirectToAction("Index");
+            try
+            {
+                Cliente cliente = db.Clientes.Find(id);
+                if (cliente == null)
+                {
+                    return HttpNotFound();
+                }
+
+                // 1. Obtener los IDs de los pedidos de este cliente (Corregido a .Select(p => p.Id))
+                var idsPedidos = db.Pedidos.Where(p => p.IdCliente == id).Select(p => p.IdPedido).ToList();
+
+                // 2. Buscar y eliminar los Detalles de Pedido
+                var detallesRelacionados = db.DetallePedidoes.Where(d => idsPedidos.Contains(d.IdPedido)).ToList();
+                if (detallesRelacionados.Any())
+                {
+                    db.DetallePedidoes.RemoveRange(detallesRelacionados);
+                    db.SaveChanges(); // Guardar cambios para liberar los pedidos
+                }
+
+                // 3. Buscar y eliminar los Pedidos del cliente
+                var pedidosRelacionados = db.Pedidos.Where(p => p.IdCliente == id).ToList();
+                if (pedidosRelacionados.Any())
+                {
+                    db.Pedidos.RemoveRange(pedidosRelacionados);
+                    db.SaveChanges(); // Guardar cambios para liberar el cliente
+                }
+
+                // 4. Finalmente, eliminar el Cliente
+                db.Clientes.Remove(cliente);
+                db.SaveChanges();
+
+                return RedirectToAction("Index");
+            }
+            catch (System.Data.Entity.Infrastructure.DbUpdateException ex)
+            {
+                string mensajeError = ex.InnerException?.InnerException?.Message ?? ex.Message;
+                ModelState.AddModelError("", "Error al eliminar: " + mensajeError);
+
+                Cliente cliente = db.Clientes.Find(id);
+                return View("Delete", cliente);
+            }
         }
 
         protected override void Dispose(bool disposing)
