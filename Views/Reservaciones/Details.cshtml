@@ -1,0 +1,178 @@
+﻿@model MaresdelSurWeb.Reservacione
+@{
+    ViewBag.Title = "Detalles de Reservación";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+    body {
+        background-color: #0b0f19;
+        color: #e2e8f0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card-dark-details {
+        background-color: #121826;
+        border: 1px solid #1e293b;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        padding: 2.5rem;
+    }
+
+    .detail-label {
+        color: #ffc107;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.25rem;
+    }
+
+    .detail-value {
+        color: #ffffff;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .obs-box {
+        background-color: #151c28;
+        border: 1px solid #232e42;
+        border-radius: 10px;
+        padding: 1rem;
+        color: #cbd5e1;
+    }
+
+    /* Insignias estilo Pill */
+    .badge-pill-activo {
+        background-color: #0d3327;
+        color: #10b981;
+        border: 1px solid #059669;
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-block;
+    }
+
+    .badge-pill-pendiente {
+        background-color: #38240d;
+        color: #f59e0b;
+        border: 1px solid #d97706;
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-block;
+    }
+
+    .badge-pill-cancelado {
+        background-color: #3b1719;
+        color: #ef4444;
+        border: 1px solid #dc2626;
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-block;
+    }
+
+    .btn-action-edit {
+        background-color: #182238;
+        border: 1px solid #2563eb;
+        color: #ff6b4a;
+        border-radius: 10px;
+        padding: 0.6rem 1.4rem;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.2s ease;
+    }
+
+        .btn-action-edit:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+    .btn-cancel-custom {
+        background-color: #1e293b;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 0.6rem 1.4rem;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-cancel-custom:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card-dark-details">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-eye fa-2x text-warning me-3"></i>
+                        <div>
+                            <h3 class="fw-bold text-white mb-0">DETALLES DE RESERVACIÓN #@Model.IdReserva</h3>
+                            <p class="text-muted small mb-0">Información registrada en el sistema.</p>
+                        </div>
+                    </div>
+                    @{
+                        string badgeClass = Model.Estado == "Confirmada" ? "badge-pill-activo" :
+                                           (Model.Estado == "Cancelada" ? "badge-pill-cancelado" : "badge-pill-pendiente");
+                    }
+                    <span class="@badgeClass">
+                        @(Model.Estado == "Confirmada" ? "Activo" : Model.Estado)
+                    </span>
+                </div>
+
+                <hr style="border-color: #1e293b;" class="mb-4" />
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="detail-label">Cliente</div>
+                        <div class="detail-value">@(Model.Cliente != null ? Model.Cliente.Nombre : "ID #" + Model.IdCliente)</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-label">Mesa Asignada</div>
+                        <div class="detail-value">Mesa @(Model.Mesa != null ? Model.Mesa.NumeroMesa.ToString() : Model.IdMesa.ToString())</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-label">Fecha y Hora</div>
+                        <div class="detail-value text-warning">
+                            <i class="fa-regular fa-clock me-1"></i> @Model.FechaHora.ToString("dd/MM/yyyy hh:mm tt")
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-label">Cantidad de Personas</div>
+                        <div class="detail-value text-info">
+                            <i class="fa-solid fa-users me-1"></i> @Model.CantidadPersonas personas
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="detail-label">Observaciones</div>
+                        <div class="obs-box">
+                            @(string.IsNullOrEmpty(Model.Observaciones) ? "Sin observaciones adicionales." : Model.Observaciones)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-2">
+                    <a href="@Url.Action("Index")" class="btn-cancel-custom">
+                        <i class="fa-solid fa-arrow-left me-1"></i> Volver a la Lista
+                    </a>
+                    <a href="@Url.Action("Edit", new { id = Model.IdReserva })" class="btn-action-edit">
+                        <i class="fa-solid fa-pencil me-2"></i> Editar Reservación
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

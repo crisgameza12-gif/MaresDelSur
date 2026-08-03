@@ -1,0 +1,99 @@
+﻿@model MaresdelSurWeb.MetodosPago
+
+@{
+    ViewBag.Title = "Detalles del Método de Pago";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .contenedor {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        color: #FFD54A;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    dl.dl-horizontal dt {
+        color: #FFD54A;
+        float: left;
+        width: 160px;
+        overflow: hidden;
+        clear: left;
+        text-align: right;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-bottom: 15px;
+    }
+
+    dl.dl-horizontal dd {
+        margin-left: 180px;
+        margin-bottom: 15px;
+        color: #e0e0e0;
+    }
+
+    .acciones-btn {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .btnEditar {
+        background: #2196F3;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    .btnVolver {
+        color: #d6d6d6;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .btnVolver:hover {
+            color: #FFD54A;
+        }
+</style>
+
+<div class="contenedor">
+    <h2>👁️ Detalles del Método de Pago</h2>
+
+    <div>
+        <dl class="dl-horizontal">
+            <dt>@Html.DisplayNameFor(model => model.NombreMetodo):</dt>
+            <dd>@Html.DisplayFor(model => model.NombreMetodo)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Activo):</dt>
+            <dd>
+                @if (Model.Activo == true)
+                {
+                    <span style="color: #00ff66; font-weight: bold;">🟢 Activo</span>
+                }
+                else
+                {
+                    <span style="color: #ff4d4d; font-weight: bold;">🔴 Inactivo</span>
+                }
+            </dd>
+        </dl>
+    </div>
+
+    <div class="acciones-btn">
+        @Html.ActionLink("✏ Editar", "Edit", new { id = Model.IdMetodoPago }, new { @class = "btnEditar" })
+        @Html.ActionLink("← Volver a la lista", "Index", null, new { @class = "btnVolver" })
+    </div>
+</div>

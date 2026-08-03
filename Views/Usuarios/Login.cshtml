@@ -1,25 +1,17 @@
-﻿{
+﻿@{
     ViewBag.Title = "Iniciar Sesión";
     Layout = null;
 }
 
 <!DOCTYPE html>
-
 <html lang="es">
 <head>
-
     <meta charset="utf-8" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Mares del Sur</title>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -30,9 +22,45 @@
             background: #111;
             font-family: 'Segoe UI';
             display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* BARRA DE NAVEGACIÓN SUPERIOR IDÉNTICA */
+        .navbar-custom {
+            background-color: #1A1A1A;
+            border-bottom: 2px solid #FFD500;
+            padding: 15px 30px;
+            width: 100%;
+        }
+
+        .navbar-brand {
+            color: #FFD500 !important;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff !important;
+            font-size: 15px;
+            margin: 0 5px;
+            transition: 0.3s;
+        }
+
+            .navbar-nav .nav-link:hover,
+            .navbar-nav .nav-link.active {
+                color: #FFD500 !important;
+            }
+
+        /* CONTENEDOR CENTRAL DE LA TARJETA */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            padding: 30px 20px;
+            width: 100%;
         }
 
         .login {
@@ -90,6 +118,7 @@
             width: 65%;
             background: #1A1A1A;
             padding: 60px;
+            overflow-y: auto;
         }
 
         .titulo {
@@ -97,7 +126,7 @@
             color: #FFD500;
             font-size: 45px;
             font-weight: bold;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         label {
@@ -161,132 +190,133 @@
                     color: white;
                 }
     </style>
-
 </head>
-
 <body>
 
-    <div class="login">
+ 
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+                <i class="fa-solid fa-utensils me-2" style="color: #FFD500;"></i>Mares del Sur
+            </a>
 
-        <div class="izquierda">
+            <button class="navbar-toggler bg-warning" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-            <div class="logo">
-
-                <i class="fa-solid fa-utensils"></i>
-
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Home")">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("About", "Home")">Acerca de</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Contact", "Home")">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Usuarios")">Usuarios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Create", "Clientes")">Registrarse</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Menu", "MenuDigital")">Menú Digital</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Create", "Reservaciones")">Reservaciones</a>
+                    </li>
+                </ul>
             </div>
-
-            <div class="tituloRestaurante">
-
-                MARES DEL SUR
-
-            </div>
-
-            <div class="subtitulo">
-
-                Sistema Web de Gestión para Restaurante
-
-            </div>
-
-            <div class="roles">
-
-                <h3>ROLES DEL SISTEMA</h3>
-
-                <p><i class="fa-solid fa-user-shield"></i>Administrador</p>
-
-                <p><i class="fa-solid fa-user-tie"></i>Empleado</p>
-
-                <p><i class="fa-solid fa-user"></i>Cliente</p>
-
-            </div>
-
         </div>
+    </nav>
 
-        <div class="derecha">
-
-            <div class="titulo">
-
-                INICIAR SESIÓN
-
+    <!-- TARJETA DE LOGIN CENTRAL -->
+    <div class="main-wrapper">
+        <div class="login">
+            <div class="izquierda">
+                <div class="logo">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <div class="tituloRestaurante">
+                    MARES DEL SUR
+                </div>
+                <div class="subtitulo">
+                    Sistema Web de Gestión para Restaurante
+                </div>
+                <div class="roles">
+                    <h3>ROLES DEL SISTEMA</h3>
+                    <p><i class="fa-solid fa-user-shield"></i>Administrador</p>
+                    <p><i class="fa-solid fa-user-tie"></i>Empleado</p>
+                    <p><i class="fa-solid fa-user"></i>Cliente</p>
+                </div>
             </div>
 
-            @using (Html.BeginForm("Login", "Usuarios", FormMethod.Post))
-            {
+            <div class="derecha">
+                <div class="titulo">
+                    INICIAR SESIÓN
+                </div>
 
-                @Html.AntiForgeryToken()
+                @using (Html.BeginForm("Login", "Usuarios", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
 
-                <label>
+                    if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger text-center py-2 mb-3" style="font-size: 15px;">
+                            @ViewBag.Error
+                        </div>
+                    }
 
-                    <i class="fa-solid fa-user"></i>
+                    <label>
+                        <i class="fa-solid fa-user"></i>
+                        Usuario
+                    </label>
+                    <input type="text"
+                           class="form-control"
+                           name="Usuario1"
+                           placeholder="Ingrese su usuario"
+                           required />
 
-                    Usuario
+                    <label>
+                        <i class="fa-solid fa-lock"></i>
+                        Contraseña
+                    </label>
+                    <input type="password"
+                           class="form-control"
+                           name="Contrasena"
+                           placeholder="Ingrese su contraseña"
+                           required />
 
-                </label>
+                    <label>
+                        <i class="fa-solid fa-user-tag"></i>
+                        Rol
+                    </label>
+                    <select class="form-select" name="IdRol" required>
+                        <option value="" disabled selected>Seleccione un rol...</option>
+                        <option value="1">Administrador</option>
+                        <option value="2">Cajero</option>
+                        <option value="3">Cliente</option>
+                    </select>
 
-                <input type="text"
-                       class="form-control"
-                       name="Usuario"
-                       placeholder="Ingrese su usuario"
-                       required />
+                    <button type="submit" class="btn btn-login">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        INGRESAR
+                    </button>
+                }
 
-                <label>
-
-                    <i class="fa-solid fa-lock"></i>
-
-                    Contraseña
-
-                </label>
-
-                <input type="password"
-                       class="form-control"
-                       name="Contrasena"
-                       placeholder="Ingrese su contraseña"
-                       required />
-
-                <label>
-
-                    <i class="fa-solid fa-user-tag"></i>
-
-                    Rol
-
-                </label>
-
-                <select class="form-select" name="IdRol">
-
-                    <option>Administrador</option>
-
-                    <option>Empleado</option>
-
-                    <option>Cliente</option>
-
-                </select>
-
-                <button type="submit" class="btn btn-login">
-
-                    <i class="fa-solid fa-right-to-bracket"></i>
-
-                    INGRESAR
-
-                </button>
-
-            }
-
-            <div class="olvide">
-
-                <a href="#">
-
-                    <i class="fa-solid fa-key"></i>
-
-                    ¿Olvidaste tu contraseña?
-
-                </a>
-
+                <div class="olvide">
+                    <a href="#">
+                        <i class="fa-solid fa-key"></i>
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
             </div>
-
         </div>
-
     </div>
 
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>

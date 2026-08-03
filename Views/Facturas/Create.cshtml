@@ -1,0 +1,617 @@
+﻿@model MaresdelSurWeb.Factura
+
+@{
+    ViewBag.Title = "Crear Factura";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .contenedor {
+        max-width: 750px;
+        margin: 40px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        color: #FFD54A;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        color: #FFD54A;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 14px 16px;
+        background: #2b2b2b;
+        border: 1px solid #444;
+        color: white;
+        border-radius: 8px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+        .form-control[readonly] {
+            background-color: #222222 !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+    select.form-control {
+        height: auto;
+        line-height: normal;
+    }
+
+    .btnGuardar {
+        background: #FFD54A;
+        color: #111;
+        padding: 12px 20px;
+        border: none;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        transition: .3s;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+
+        .btnGuardar:hover {
+            background: #ffe57f;
+        }
+
+    .btnVolver {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #d6d6d6;
+        text-decoration: none;
+    }
+
+        .btnVolver:hover {
+            color: #FFD54A;
+        }
+
+    .text-danger {
+        color: #e74c3c !important;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .fila-doble {
+        display: flex;
+        gap: 15px;
+    }
+
+        .fila-doble .form-group {
+            flex: 1;
+        }
+
+    @@media (max-width: 650px) {
+        .contenedor {
+            margin: 20px;
+            padding: 25px;
+        }
+
+        .fila-doble {
+            flex-direction: column;
+            gap: 0;
+        }
+    }
+</style>
+
+
+<div class="contenedor">
+
+    <h2>➕ Registrar Nueva Factura</h2>
+
+    @using (Html.BeginForm("Create", "Facturas", FormMethod.Post, new { id = "formFactura" }))
+    {
+@Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" }) <!-- NUMERO DE FACTURA -->
+                                                <div class="form-group">
+
+                                                    @Html.LabelFor(model => model.NumeroFactura, "Número de Factura")
+
+                                                    @Html.EditorFor(
+                                                        model => model.NumeroFactura,
+                                                        new
+                                                        {
+                                                            htmlAttributes = new
+                                                            {
+                                                                @class = "form-control",
+                                                                placeholder = "Ej. FAC-001"
+                                                            }
+                                                        })
+
+                                                    @Html.ValidationMessageFor(
+                                                        model => model.NumeroFactura,
+                                                        "",
+                                                        new { @class = "text-danger" })
+
+                                                </div> <!-- PEDIDO -->
+                                                                                <div class="form-group">
+
+                                                                                    @Html.LabelFor(model => model.IdPedido, "Pedido Asociado")
+
+                                                                                    @Html.DropDownList(
+                                                                                        "IdPedido",
+                                                                                        null,
+                                                                                        "Seleccione un pedido...",
+                                                                                        new { @class = "form-control", id = "IdPedido" })
+
+                                                                                    @Html.ValidationMessageFor(
+                                                                                        model => model.IdPedido,
+                                                                                        "",
+                                                                                        new { @class = "text-danger" })
+
+                                                                                </div> <!-- CLIENTE -->
+                                                                                                                <div class="form-group">
+
+                                                                                                                    @Html.LabelFor(model => model.IdCliente, "Cliente")
+
+                                                                                                                    @Html.DropDownList(
+                                                                                                                        "IdCliente",
+                                                                                                                        null,
+                                                                                                                        new { @class = "form-control" })
+
+                                                                                                                    @Html.ValidationMessageFor(
+                                                                                                                        model => model.IdCliente,
+                                                                                                                        "",
+                                                                                                                        new { @class = "text-danger" })
+
+                                                                                                                </div> <!-- USUARIO -->
+                                                                                                                                                <div class="form-group">
+
+                                                                                                                                                    @Html.LabelFor(model => model.IdUsuario, "Usuario (Cajero/Mesero)")
+
+                                                                                                                                                    @Html.DropDownList(
+                                                                                                                                                        "IdUsuario",
+                                                                                                                                                        null,
+                                                                                                                                                        new { @class = "form-control" })
+
+                                                                                                                                                    @Html.ValidationMessageFor(
+                                                                                                                                                        model => model.IdUsuario,
+                                                                                                                                                        "",
+                                                                                                                                                        new { @class = "text-danger" })
+
+                                                                                                                                                </div> <!-- METODO DE PAGO -->
+                                                                                                                                                                                <div class="form-group">
+
+                                                                                                                                                                                    @Html.LabelFor(model => model.IdMetodoPago, "Método de Pago")
+
+                                                                                                                                                                                    @Html.DropDownList(
+                                                                                                                                                                                        "IdMetodoPago",
+                                                                                                                                                                                        null,
+                                                                                                                                                                                        new { @class = "form-control" })
+
+                                                                                                                                                                                    @Html.ValidationMessageFor(
+                                                                                                                                                                                        model => model.IdMetodoPago,
+                                                                                                                                                                                        "",
+                                                                                                                                                                                        new { @class = "text-danger" })
+
+                                                                                                                                                                                </div> <!-- FECHA -->
+                                                                                                                                                                                                                <div class="form-group">
+
+                                                                                                                                                                                                                    @Html.LabelFor(model => model.FechaFactura, "Fecha de Factura")
+
+                                                                                                                                                                                                                    @Html.EditorFor(
+                                                                                                                                                                                                                        model => model.FechaFactura,
+                                                                                                                                                                                                                        new
+                                                                                                                                                                                                                        {
+                                                                                                                                                                                                                            htmlAttributes = new
+                                                                                                                                                                                                                            {
+                                                                                                                                                                                                                                @class = "form-control",
+                                                                                                                                                                                                                                type = "date"
+                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                        })
+
+                                                                                                                                                                                                                    @Html.ValidationMessageFor(
+                                                                                                                                                                                                                        model => model.FechaFactura,
+                                                                                                                                                                                                                        "",
+                                                                                                                                                                                                                        new { @class = "text-danger" })
+
+                                                                                                                                                                                                                </div> <!-- SUBTOTAL E IVA -->
+                                                                                                                                                                                                                                                <div class="fila-doble">
+
+                                                                                                                                                                                                                                                    <div class="form-group">
+
+                                                                                                                                                                                                                                                        @Html.LabelFor(model => model.Subtotal)
+
+                                                                                                                                                                                                                                                        <input type="text"
+                                                                                                                                                                                                                                                               id="Subtotal"
+                                                                                                                                                                                                                                                               name="Subtotal"
+                                                                                                                                                                                                                                                               class="form-control"
+                                                                                                                                                                                                                                                               readonly />
+
+                                                                                                                                                                                                                                                        @Html.ValidationMessageFor(
+                                                                                                                                                                                                                                                            model => model.Subtotal,
+                                                                                                                                                                                                                                                            "",
+                                                                                                                                                                                                                                                            new { @class = "text-danger" })
+
+                                                                                                                                                                                                                                                    </div>
+
+
+                                                                                                                                                                                                                                                    <div class="form-group">
+
+                                                                                                                                                                                                                                                        @Html.LabelFor(model => model.IVA)
+
+                                                                                                                                                                                                                                                        <input type="text"
+                                                                                                                                                                                                                                                               id="IVA"
+                                                                                                                                                                                                                                                               name="IVA"
+                                                                                                                                                                                                                                                               class="form-control"
+                                                                                                                                                                                                                                                               readonly />
+
+                                                                                                                                                                                                                                                        @Html.ValidationMessageFor(
+                                                                                                                                                                                                                                                            model => model.IVA,
+                                                                                                                                                                                                                                                            "",
+                                                                                                                                                                                                                                                            new { @class = "text-danger" })
+
+                                                                                                                                                                                                                                                    </div>
+
+                                                                                                                                                                                                                                                </div> <!-- DESCUENTO Y TOTAL -->
+                                                                                                                                                                                                                                                                                <div class="fila-doble">
+
+                                                                                                                                                                                                                                                                                    <div class="form-group">
+
+                                                                                                                                                                                                                                                                                        @Html.LabelFor(model => model.Descuento)
+
+                                                                                                                                                                                                                                                                                        <input type="text"
+                                                                                                                                                                                                                                                                                               id="Descuento"
+                                                                                                                                                                                                                                                                                               name="Descuento"
+                                                                                                                                                                                                                                                                                               class="form-control"
+                                                                                                                                                                                                                                                                                               value="0,00" />
+
+                                                                                                                                                                                                                                                                                        @Html.ValidationMessageFor(
+                                                                                                                                                                                                                                                                                            model => model.Descuento,
+                                                                                                                                                                                                                                                                                            "",
+                                                                                                                                                                                                                                                                                            new { @class = "text-danger" })
+
+                                                                                                                                                                                                                                                                                    </div>
+
+
+                                                                                                                                                                                                                                                                                    <div class="form-group">
+
+                                                                                                                                                                                                                                                                                        @Html.LabelFor(model => model.Total)
+
+                                                                                                                                                                                                                                                                                        <input type="text"
+                                                                                                                                                                                                                                                                                               id="Total"
+                                                                                                                                                                                                                                                                                               name="Total"
+                                                                                                                                                                                                                                                                                               class="form-control"
+                                                                                                                                                                                                                                                                                               readonly />
+
+                                                                                                                                                                                                                                                                                        @Html.ValidationMessageFor(
+                                                                                                                                                                                                                                                                                            model => model.Total,
+                                                                                                                                                                                                                                                                                            "",
+                                                                                                                                                                                                                                                                                            new { @class = "text-danger" })
+
+                                                                                                                                                                                                                                                                                    </div>
+
+                                                                                                                                                                                                                                                                                </div> <!-- ESTADO -->
+                                                                                                                                                                                                                                                                                                                <div class="form-group">
+
+                                                                                                                                                                                                                                                                                                                    @Html.LabelFor(model => model.Estado)
+
+                                                                                                                                                                                                                                                                                                                    @Html.EditorFor(
+                                                                                                                                                                                                                                                                                                                        model => model.Estado,
+                                                                                                                                                                                                                                                                                                                        new
+                                                                                                                                                                                                                                                                                                                        {
+                                                                                                                                                                                                                                                                                                                            htmlAttributes = new
+                                                                                                                                                                                                                                                                                                                            {
+                                                                                                                                                                                                                                                                                                                                @class = "form-control",
+                                                                                                                                                                                                                                                                                                                                placeholder = "Ej. Pagada / Pendiente"
+                                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                                        })
+
+                                                                                                                                                                                                                                                                                                                    @Html.ValidationMessageFor(
+                                                                                                                                                                                                                                                                                                                        model => model.Estado,
+                                                                                                                                                                                                                                                                                                                        "",
+                                                                                                                                                                                                                                                                                                                        new { @class = "text-danger" })
+
+                                                                                                                                                                                                                                                                                                                </div> <!-- BOTON -->
+                                                                                                                                                                                                                                                                                                                                                <div class="form-group">
+
+                                                                                                                                                                                                                                                                                                                                                    <input type="submit"
+                                                                                                                                                                                                                                                                                                                                                           value="Guardar Factura"
+                                                                                                                                                                                                                                                                                                                                                           class="btnGuardar" />
+
+                                                                                                                                                                                                                                                                                                                                                </div>}
+
+
+    <div>
+
+        @Html.ActionLink(
+            "← Volver a la lista",
+            "Index",
+            null,
+            new { @class = "btnVolver" })
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jquery")
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+    <script>
+
+        $(document).ready(function () {
+
+            var subtotalBase = 0;
+            var ivaBase = 0;
+
+
+            // ==========================================
+            // CONVERTIR VALOR A NUMERO
+            // ==========================================
+
+            function obtenerNumero(valor) {
+
+                if (valor === null || valor === undefined || valor === "") {
+                    return 0;
+                }
+
+                var texto = valor.toString().trim();
+
+                // Convertir coma decimal a punto
+                texto = texto.replace(",", ".");
+
+                var numero = parseFloat(texto);
+
+                if (isNaN(numero)) {
+                    return 0;
+                }
+
+                return numero;
+            }
+
+
+            // ==========================================
+            // FORMATO VISUAL
+            // ==========================================
+
+            function formatoDecimal(numero) {
+
+                numero = obtenerNumero(numero);
+
+                return numero.toFixed(2).replace(".", ",");
+            }
+
+
+            // ==========================================
+            // SELECCIONAR PEDIDO
+            // ==========================================
+
+            $("#IdPedido").change(function () {
+
+                var idPedido = $(this).val();
+
+
+                if (!idPedido) {
+
+                    limpiarCampos();
+
+                    return;
+                }
+
+
+                $.ajax({
+
+                    url: '@Url.Action("ObtenerDatosPedido", "Facturas")',
+
+                    type: "GET",
+
+                    data: {
+                        id: idPedido
+                    },
+
+
+                    success: function (data) {
+
+                        if (!data) {
+
+                            limpiarCampos();
+
+                            return;
+                        }
+
+
+                        // ==================================
+                        // OBTENER DATOS
+                        // ==================================
+
+                        subtotalBase = obtenerNumero(data.subtotal);
+
+                        ivaBase = obtenerNumero(data.iva);
+
+                        var descuentoInicial =
+                            obtenerNumero(data.descuento);
+
+
+                        // ==================================
+                        // MOSTRAR DATOS
+                        // ==================================
+
+                        $("#Subtotal").val(
+                            formatoDecimal(subtotalBase)
+                        );
+
+
+                        $("#IVA").val(
+                            formatoDecimal(ivaBase)
+                        );
+
+
+                        $("#Descuento").val(
+                            formatoDecimal(descuentoInicial)
+                        );
+
+
+                        // ==================================
+                        // CALCULAR TOTAL
+                        // ==================================
+
+                        calcularTotal();
+
+                    },
+
+
+                    error: function () {
+
+                        alert(
+                            "No se pudieron obtener los datos del pedido."
+                        );
+
+                        limpiarCampos();
+
+                    }
+
+                });
+
+            });
+
+
+            // ==========================================
+            // CAMBIAR DESCUENTO
+            // ==========================================
+
+            $("#Descuento").on("input", function () {
+
+                calcularTotal();
+
+            });
+
+
+            // ==========================================
+            // CALCULAR TOTAL
+            // ==========================================
+
+            function calcularTotal() {
+
+                var descuento =
+                    obtenerNumero($("#Descuento").val());
+
+
+                var total =
+                    subtotalBase + ivaBase - descuento;
+
+
+                if (total < 0) {
+
+                    total = 0;
+
+                }
+
+
+                $("#Total").val(
+                    formatoDecimal(total)
+                );
+
+            }
+
+
+            // ==========================================
+            // LIMPIAR CAMPOS
+            // ==========================================
+
+            function limpiarCampos() {
+
+                subtotalBase = 0;
+
+                ivaBase = 0;
+
+
+                $("#Subtotal").val("");
+
+                $("#IVA").val("");
+
+                $("#Descuento").val("0,00");
+
+                $("#Total").val("");
+
+            }
+
+
+            // ==========================================
+            // VALIDAR ANTES DE ENVIAR
+            // ==========================================
+
+            $("#formFactura").submit(function () {
+
+                /*
+                 * IMPORTANTE:
+                 * ASP.NET MVC en Costa Rica puede esperar
+                 * coma como separador decimal.
+                 *
+                 * Antes de enviar convertimos:
+                 *
+                 * 6000,00 -> 6000.00
+                 *
+                 * para evitar problemas de conversión.
+                 */
+
+                var subtotal =
+                    obtenerNumero($("#Subtotal").val());
+
+                var iva =
+                    obtenerNumero($("#IVA").val());
+
+                var descuento =
+                    obtenerNumero($("#Descuento").val());
+
+                var total =
+                    obtenerNumero($("#Total").val());
+
+
+                $("#Subtotal").val(
+                    subtotal.toString().replace(".", ",")
+                );
+
+
+                $("#IVA").val(
+                    iva.toString().replace(".", ",")
+                );
+
+
+                $("#Descuento").val(
+                    descuento.toString().replace(".", ",")
+                );
+
+
+                $("#Total").val(
+                    total.toString().replace(".", ",")
+                );
+
+
+                return true;
+
+            });
+
+        });
+
+    </script>
+
+}

@@ -1,0 +1,107 @@
+﻿@model MaresdelSurWeb.Reservacione
+@{
+    ViewBag.Title = "Eliminar Reservación";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+    body {
+        background-color: #0b0f19;
+        color: #e2e8f0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card-dark-delete {
+        background-color: #121826;
+        border: 1px solid #881337;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        padding: 2.5rem;
+    }
+
+    .summary-box {
+        background-color: #151c28;
+        border: 1px solid #232e42;
+        border-radius: 12px;
+        padding: 1.25rem;
+    }
+
+    .btn-delete-confirm {
+        background-color: #e11d48;
+        color: #ffffff;
+        font-weight: 700;
+        border-radius: 10px;
+        padding: 0.75rem 1.8rem;
+        border: none;
+        transition: all 0.2s ease;
+    }
+
+        .btn-delete-confirm:hover {
+            background-color: #be123c;
+        }
+
+    .btn-cancel-custom {
+        background-color: #1e293b;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 0.75rem 1.8rem;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-cancel-custom:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card-dark-delete text-center">
+                <div class="mb-3">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle p-3 mb-2" style="width: 70px; height: 70px;">
+                        <i class="fa-solid fa-trash-can fa-2x"></i>
+                    </div>
+                    <h3 class="fw-bold text-white mb-1">¿CONFIRMAR ELIMINACIÓN?</h3>
+                    <p class="text-muted small">Esta acción no se puede deshacer. Se eliminará permanentemente la reservación de la base de datos.</p>
+                </div>
+
+                <div class="summary-box text-start mb-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Nº RESERVACIÓN:</span>
+                        <span class="fw-bold text-warning">#@Model.IdReserva</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">CLIENTE:</span>
+                        <span class="fw-bold text-white">@(Model.Cliente != null ? Model.Cliente.Nombre : "ID #" + Model.IdCliente)</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">MESA:</span>
+                        <span class="text-white">Mesa @(Model.Mesa != null ? Model.Mesa.NumeroMesa.ToString() : Model.IdMesa.ToString())</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted small">FECHA Y HORA:</span>
+                        <span class="text-warning fw-semibold">@Model.FechaHora.ToString("dd/MM/yyyy hh:mm tt")</span>
+                    </div>
+                </div>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="@Url.Action("Index")" class="btn-cancel-custom">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn-delete-confirm">
+                            <i class="fa-solid fa-trash-can me-1"></i> Eliminar Registro
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

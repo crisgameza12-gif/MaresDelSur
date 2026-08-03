@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title - Mi aplicación ASP.NET</title>
@@ -24,13 +24,37 @@
                     <li>@Html.ActionLink("Inicio", "Index", "Home")</li>
                     <li>@Html.ActionLink("Acerca de", "About", "Home")</li>
                     <li>@Html.ActionLink("Contacto", "Contact", "Home")</li>
-                    <li>@Html.ActionLink("Mesas", "Index", "Mesas")</li>
-                    <li>@Html.ActionLink("Clientes", "Index", "Clientes")</li>
+                    <li>@Html.ActionLink("Usuarios", "Login", "Usuarios")</li>
+                    <li>@Html.ActionLink("Registrarse", "Create", "Clientes")</li>
+                    <li>@Html.ActionLink("Menú Digital", "Menu", "MenuDigital")</li>
+                    <li>@Html.ActionLink("Reservaciones", "Create", "Reservaciones")</li>
+
+                    @{ // Obtenemos el IdRol guardado en la sesión al iniciar sesión
+                        int? rolId = Session["Rol"] as int?; }
+
+                    @* Opciones visibles SOLAMENTE para Administrador (ej. ID 1) o Empleado (ej. ID 2) *@
+                    @if (rolId.HasValue && (rolId.Value == 1 || rolId.Value == 2))
+                    {
+                        <
+                        <li>@Html.ActionLink("Mesas", "Index", "Mesas")</li>
+                        <li>@Html.ActionLink("Clientes", "Index", "Clientes")</li>
+                        <li>@Html.ActionLink("Pedidos", "Menu", "Pedidos")</li>
+                        <li>@Html.ActionLink("Categorias", "Index", "Categorias")</li>
+                        <li>@Html.ActionLink("Platos", "Index", "Platos")</li>
+                        <li>@Html.ActionLink("Metodos de pago", "Index", "MetodosPago")</li>
+                        <li>@Html.ActionLink("Facturacion", "Index", "Facturas")</li>
+                        <li>@Html.ActionLink("Agregar nuevo usuario", "Create", "Usuarios")</li>
+                        <li>@Html.ActionLink("Dashboard", "Index", "Dashboard")</li>
+
+
+                    }
+
 
                 </ul>
             </div>
         </div>
     </div>
+
     <div class="container body-content">
         @RenderBody()
         <hr />

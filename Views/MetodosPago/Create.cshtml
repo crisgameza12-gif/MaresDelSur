@@ -1,0 +1,113 @@
+﻿@model MaresdelSurWeb.MetodosPago
+
+@{
+    ViewBag.Title = "Crear Método de Pago";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .contenedor {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        color: #FFD54A;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        color: #FFD54A;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        background: #2b2b2b;
+        border: 1px solid #444;
+        color: white;
+        border-radius: 8px;
+    }
+
+    .btnGuardar {
+        background: #FFD54A;
+        color: #111;
+        padding: 12px 20px;
+        border: none;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        transition: .3s;
+    }
+
+        .btnGuardar:hover {
+            background: #ffe57f;
+        }
+
+    .btnVolver {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #d6d6d6;
+        text-decoration: none;
+    }
+
+        .btnVolver:hover {
+            color: #FFD54A;
+        }
+</style>
+
+<div class="contenedor">
+    <h2>➕ Nuevo Método de Pago</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.NombreMetodo, "Nombre del Método (Ej. SINPE, Efectivo)", htmlAttributes: new { @class = "control-label" })
+                <div>
+                    @Html.EditorFor(model => model.NombreMetodo, new { htmlAttributes = new { @class = "form-control", placeholder = "Ingrese el nombre..." } })
+                    @Html.ValidationMessageFor(model => model.NombreMetodo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Activo, "Estado de Disponibilidad", htmlAttributes: new { @class = "control-label" })
+                <div style="padding-top: 5px;">
+                    @Html.CheckBox("Activo", true) <span style="margin-left: 8px;">Activo / Disponible</span>
+                    @Html.ValidationMessageFor(model => model.Activo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 30px;">
+                <input type="submit" value="Guardar Método" class="btnGuardar" />
+            </div>
+        </div>
+    }
+
+    <div>
+        @Html.ActionLink("← Volver a la lista", "Index", null, new { @class = "btnVolver" })
+    </div>
+</div>

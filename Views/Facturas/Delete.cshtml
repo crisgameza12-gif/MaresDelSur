@@ -1,0 +1,118 @@
+﻿@model MaresdelSurWeb.Factura
+
+@{
+    ViewBag.Title = "Eliminar Factura";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .contenedor {
+        max-width: 700px;
+        margin: 40px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        color: #E53935;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .alerta {
+        text-align: center;
+        color: #ffadad;
+        margin-bottom: 25px;
+        font-size: 15px;
+    }
+
+    dl.dl-horizontal dt {
+        color: #FFD54A;
+        float: left;
+        width: 180px;
+        overflow: hidden;
+        clear: left;
+        text-align: right;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-bottom: 15px;
+    }
+
+    dl.dl-horizontal dd {
+        margin-left: 200px;
+        margin-bottom: 15px;
+        color: #e0e0e0;
+    }
+
+    .form-actions {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .btnEliminar {
+        background: #E53935;
+        color: white;
+        padding: 10px 25px;
+        border: none;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-right: 10px;
+        transition: .3s;
+    }
+
+        .btnEliminar:hover {
+            opacity: .85;
+        }
+
+    .btnVolver {
+        color: #d6d6d6;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .btnVolver:hover {
+            color: #FFD54A;
+        }
+</style>
+
+<div class="contenedor">
+    <h2>🗑️ Eliminar Factura</h2>
+    <h3 class="alerta">¿Está seguro de que desea eliminar este registro de factura?</h3>
+
+    <div>
+        <dl class="dl-horizontal">
+            <dt>@Html.DisplayNameFor(model => model.NumeroFactura):</dt>
+            <dd>@Html.DisplayFor(model => model.NumeroFactura)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.FechaFactura):</dt>
+            <dd>@Html.DisplayFor(model => model.FechaFactura)</dd>
+
+            <dt>Cliente:</dt>
+            <dd>@(Model.Cliente != null ? Model.Cliente.Cedula : "N/A")</dd>
+
+            <dt>Total:</dt>
+            <dd><strong style="color: #00ff66;">₡@Html.DisplayFor(model => model.Total)</strong></dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Estado):</dt>
+            <dd>@Html.DisplayFor(model => model.Estado)</dd>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-actions">
+                <input type="submit" value="Sí, Eliminar" class="btnEliminar" />
+                @Html.ActionLink("Cancelar", "Index", null, new { @class = "btnVolver" })
+            </div>
+        }
+    </div>
+</div>

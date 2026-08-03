@@ -1,0 +1,513 @@
+﻿@model IEnumerable<MaresdelSurWeb.Plato>
+
+@{
+    ViewBag.Title = "Menú Digital | Mares del Sur";
+    var categorias = ViewBag.Categorias as IEnumerable<MaresdelSurWeb.Categoria>;
+}
+
+<!-- FontAwesome & SweetAlert2 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+    body {
+        background-color: #0b0f19;
+        color: #e2e8f0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Imagen Principal del Menú */
+    .menu-image-container {
+        text-align: center;
+        margin-top: 1.5rem;
+        margin-bottom: 2.5rem;
+        padding: 10px;
+        background-color: #121826;
+        border-radius: 16px;
+        border: 1px solid #1e293b;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .menu-banner-img {
+        width: 100%;
+        max-width: 1100px;
+        height: auto;
+        border-radius: 12px;
+        display: block;
+        margin: 0 auto;
+    }
+
+    /* Título de la Sección de Pedidos */
+    .order-section-title {
+        text-align: center;
+        color: #fbbf24;
+        font-weight: 800;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Filtros de Categoría */
+    .categories-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+        background-color: #121826;
+        color: #94a3b8;
+        border: 1px solid #1e293b;
+        border-radius: 30px;
+        padding: 0.5rem 1.4rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #000;
+            border-color: #f59e0b;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+        }
+
+    /* Tarjetas de Platillos */
+    .menu-card {
+        background-color: #121826;
+        border: 1px solid #1e293b;
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: #f59e0b;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
+        }
+
+    .menu-card-img-wrapper {
+        position: relative;
+        width: 100%;
+        height: 180px;
+        background-color: #1a2332;
+    }
+
+    .menu-card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .menu-card-body {
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .menu-item-title {
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .menu-item-desc {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        flex-grow: 1;
+        margin-bottom: 1rem;
+    }
+
+    .menu-price {
+        color: #fbbf24;
+        font-weight: 800;
+        font-size: 1.2rem;
+    }
+
+    .btn-add-cart {
+        background-color: rgba(245, 158, 11, 0.12);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        border-radius: 10px;
+        font-weight: 700;
+        padding: 0.4rem 0.9rem;
+        transition: all 0.2s ease;
+    }
+
+        .btn-add-cart:hover {
+            background-color: #f59e0b;
+            color: #000;
+        }
+
+    /* Botón Flotante del Carrito */
+    .cart-float-btn {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: #000;
+        border: none;
+        border-radius: 50px;
+        padding: 0.85rem 1.6rem;
+        font-weight: 800;
+        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        z-index: 1050;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+    }
+
+    .cart-badge {
+        background-color: #000;
+        color: #fbbf24;
+        border-radius: 50%;
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 800;
+    }
+
+    /* Modal Estilo Oscuro */
+    .modal-content-dark {
+        background-color: #121826;
+        border: 1px solid #1e293b;
+        border-top: 4px solid #f59e0b;
+        color: #e2e8f0;
+        border-radius: 16px;
+    }
+
+    .modal-header-dark, .modal-footer-dark {
+        border-color: #1e293b;
+    }
+
+    .cart-item-row {
+        border-bottom: 1px solid #1e293b;
+        padding: 0.85rem 0;
+    }
+
+    .form-control-dark {
+        background-color: #1a2332 !important;
+        border: 1px solid #334155 !important;
+        color: #fff !important;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container pb-5">
+
+    <!-- 1. IMAGEN GRÁFICA DEL MENÚ -->
+    <div class="menu-image-container">
+        <img src="@Url.Content("~/Content/MenuMaresdelSur.png")"
+             alt="Menú Mares del Sur"
+             class="menu-banner-img"
+             onerror="this.onerror=null; this.src='https://via.placeholder.com/1100x700?text=Cargando+Menu+Grafico...';" />
+    </div>
+
+    <hr style="border-color: #1e293b; margin: 3rem 0;" />
+
+    <!-- 2. SECCIÓN PARA REALIZAR EL PEDIDO EN LÍNEA -->
+    <div class="text-center mb-4">
+        <h2 class="order-section-title"><i class="fa-solid fa-cart-shopping me-2"></i>Haz tu Pedido en Línea</h2>
+        <p class="text-muted">Selecciona tus platillos y envíalos directamente a la cocina.</p>
+    </div>
+
+    <!-- Filtro de Categorías -->
+    <div class="categories-container">
+        <button class="filter-btn active" onclick="filterCategory('all', this)">Todos</button>
+        @if (categorias != null)
+        {
+            foreach (var cat in categorias)
+            {
+                <button class="filter-btn" onclick="filterCategory('@cat.IdCategoria', this)">@cat.Nombre</button>
+            }
+        }
+    </div>
+
+    <!-- Rejilla de Platillos -->
+    <div class="row g-4" id="menuGrid">
+        @foreach (var plato in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4 plato-card-wrapper" data-category="@plato.IdCategoria">
+                <div class="menu-card">
+                    <div class="menu-card-img-wrapper">
+                        @if (!string.IsNullOrEmpty(plato.Imagen))
+                        {
+                            <img src="@Url.Content(plato.Imagen)" class="menu-card-img" alt="@plato.Nombre" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250?text=Mares+del+Sur';" />
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                                <i class="fa-solid fa-utensils fa-3x"></i>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="menu-card-body">
+                        <h5 class="menu-item-title">@plato.Nombre</h5>
+                        <p class="menu-item-desc">@(string.IsNullOrEmpty(plato.Descripcion) ? "Especialidad de la casa." : plato.Descripcion)</p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="menu-price">₡@plato.Precio.ToString("N0")</span>
+                            <button class="btn btn-add-cart" onclick="addToCart(@plato.IdPlato, '@plato.Nombre.Replace("'", "\\'")', @plato.Precio)">
+                                <i class="fa-solid fa-plus me-1"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Botón Flotante Ver Mi Pedido -->
+<button type="button" class="cart-float-btn" onclick="abrirModalCarrito()">
+    <i class="fa-solid fa-basket-shopping fa-lg"></i>
+    <span>Ver Mi Pedido</span>
+    <span class="cart-badge" id="cartCount">0</span>
+</button>
+
+<!-- Modal del Carrito -->
+<div class="modal fade" id="cartModal" tabindex="-1" role="dialog" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content modal-content-dark">
+            <div class="modal-header modal-header-dark d-flex justify-content-between align-items-center">
+                <h5 class="modal-title fw-bold text-warning mb-0" id="cartModalLabel">
+                    <i class="fa-solid fa-receipt me-2"></i>Resumen de tu Pedido
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" data-dismiss="modal" aria-label="Cerrar" onclick="cerrarModalCarrito()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="cartItemsContainer">
+                    <!-- Los platillos del carrito se cargan con JS -->
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary">
+                    <span class="fw-bold fs-5">Total a Pagar:</span>
+                    <span class="fw-bold fs-4 text-warning" id="cartTotal">₡0</span>
+                </div>
+
+                <div class="mt-4 pt-3 border-top border-secondary">
+                    <div class="mb-2">
+                        <label class="form-label small text-muted mb-1">Nombre del Cliente</label>
+                        <input type="text" id="clienteNombre" class="form-control form-control-dark" placeholder="Ej. Juan Pérez" />
+                    </div>
+                    <div>
+                        <label class="form-label small text-muted mb-1">Número de Mesa (Opcional)</label>
+                        <input type="number" id="clienteMesa" class="form-control form-control-dark" placeholder="Ej. 3" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer modal-footer-dark justify-content-between">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-3" onclick="cerrarModalCarrito()">Seguir Pidiendo</button>
+                <button type="button" class="btn btn-warning fw-bold px-4 rounded-3 text-dark" onclick="enviarPedido()">
+                    <i class="fa-solid fa-paper-plane me-1"></i> Confirmar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+
+    // Funciones universales para abrir y cerrar modal
+    function abrirModalCarrito() {
+        if (window.jQuery && typeof $('#cartModal').modal === 'function') {
+            $('#cartModal').modal('show');
+        } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            let myModal = bootstrap.Modal.getInstance(document.getElementById('cartModal')) || new bootstrap.Modal(document.getElementById('cartModal'));
+            myModal.show();
+        } else {
+            let modalEl = document.getElementById('cartModal');
+            modalEl.classList.add('show');
+            modalEl.style.display = 'block';
+        }
+    }
+
+    function cerrarModalCarrito() {
+        if (window.jQuery && typeof $('#cartModal').modal === 'function') {
+            $('#cartModal').modal('hide');
+        } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            let modalEl = document.getElementById('cartModal');
+            let modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) modal.hide();
+        } else {
+            let modalEl = document.getElementById('cartModal');
+            modalEl.classList.remove('show');
+            modalEl.style.display = 'none';
+        }
+    }
+
+    function filterCategory(catId, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        let cards = document.querySelectorAll('.plato-card-wrapper');
+        cards.forEach(card => {
+            if (catId === 'all' || card.getAttribute('data-category') === catId) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function addToCart(id, nombre, precio) {
+        let item = cart.find(i => i.id === id);
+        if (item) {
+            item.cantidad++;
+        } else {
+            cart.push({ id: id, nombre: nombre, precio: precio, cantidad: 1 });
+        }
+        updateCartUI();
+
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 1400,
+            background: '#121826',
+            color: '#fff'
+        });
+        Toast.fire({ icon: 'success', title: `Añadido: ${nombre}` });
+    }
+
+    function changeQuantity(id, delta) {
+        let item = cart.find(i => i.id === id);
+        if (item) {
+            item.cantidad += delta;
+            if (item.cantidad <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+        }
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        let totalCount = cart.reduce((sum, item) => sum + item.cantidad, 0);
+        let totalPrice = cart.reduce((sum, item) => sum + (item.cantidad * item.precio), 0);
+
+        document.getElementById('cartCount').innerText = totalCount;
+        document.getElementById('cartTotal').innerText = '₡' + totalPrice.toLocaleString('es-CR');
+
+        let container = document.getElementById('cartItemsContainer');
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="text-center py-4 text-muted">
+                    <i class="fa-solid fa-cart-flatbed fa-2x mb-2"></i>
+                    <p class="mb-0">Tu carrito está vacío.</p>
+                </div>`;
+            return;
+        }
+
+        let html = '';
+        cart.forEach(item => {
+            html += `
+                <div class="d-flex justify-content-between align-items-center cart-item-row">
+                    <div>
+                        <h6 class="mb-0 fw-bold text-light">${item.nombre}</h6>
+                        <small class="text-warning">₡${(item.precio * item.cantidad).toLocaleString('es-CR')}</small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-sm btn-outline-warning py-0 px-2" onclick="changeQuantity(${item.id}, -1)">-</button>
+                        <span class="fw-bold px-1">${item.cantidad}</span>
+                        <button class="btn btn-sm btn-outline-warning py-0 px-2" onclick="changeQuantity(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function enviarPedido() {
+        if (cart.length === 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Carrito Vacío',
+                text: 'Por favor agrega al menos un platillo.',
+                background: '#121826',
+                color: '#fff',
+                confirmButtonColor: '#f59e0b'
+            });
+            return;
+        }
+
+        let idMesaVal = parseInt(document.getElementById('clienteMesa').value);
+
+        let payload = {
+            NombreCliente: document.getElementById('clienteNombre').value || 'Cliente Web',
+            IdMesa: isNaN(idMesaVal) ? null : idMesaVal,
+            Items: cart.map(i => ({
+                IdPlato: i.id,
+                Cantidad: i.cantidad,
+                PrecioUnitario: i.precio
+            }))
+        };
+
+        Swal.fire({
+            title: 'Enviando Pedido...',
+            background: '#121826',
+            color: '#fff',
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); }
+        });
+
+        fetch('@Url.Action("GuardarPedido", "MenuDigital")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Pedido Registrado!',
+                    text: data.message,
+                    background: '#121826',
+                    color: '#fff',
+                    confirmButtonColor: '#f59e0b'
+                }).then(() => {
+                    cart = [];
+                    updateCartUI();
+                    document.getElementById('clienteNombre').value = '';
+                    document.getElementById('clienteMesa').value = '';
+                    cerrarModalCarrito();
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: data.message,
+                    background: '#121826',
+                    color: '#fff'
+                });
+            }
+        })
+        .catch(error => {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de Red',
+                text: 'No se pudo registrar el pedido.',
+                background: '#121826',
+                color: '#fff'
+            });
+        });
+    }
+
+    updateCartUI();
+</script>

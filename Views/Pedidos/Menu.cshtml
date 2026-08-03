@@ -1,0 +1,378 @@
+﻿@using System.Linq
+@model IEnumerable<MaresdelSurWeb.Plato>
+
+@{
+    ViewBag.Title = "Menú Digital - Mares del Sur";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #0d0d0d;
+        color: #f1f1f1;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Encabezado del Menú */
+    .menu-header {
+        text-align: center;
+        padding: 30px 15px 10px;
+    }
+
+        .menu-header h1 {
+            color: #ffca28;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .menu-header p {
+            color: #a0aabe;
+            font-size: 0.95rem;
+        }
+
+    /* Navegación de Categorías */
+    .categorias-nav {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 25px 0;
+        flex-wrap: wrap;
+    }
+
+    .btn-cat {
+        background: #141824;
+        border: 1px solid #2a2f3d;
+        color: #f1f1f1;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+        .btn-cat:hover, .btn-cat.active {
+            background: #ffca28;
+            color: #000;
+            border-color: #ffca28;
+            box-shadow: 0 4px 15px rgba(255, 202, 40, 0.3);
+        }
+
+    /* Grid de Platillos */
+    .grid-menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+        padding: 10px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .card-plato {
+        background: #141824;
+        border: 1px solid #2a2f3d;
+        border-radius: 14px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.2s, border-color 0.2s;
+    }
+
+        .card-plato:hover {
+            transform: translateY(-4px);
+            border-color: #ffca28;
+        }
+
+    .plato-titulo {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 6px;
+    }
+
+    .plato-desc {
+        font-size: 0.85rem;
+        color: #8c97ab;
+        margin-bottom: 12px;
+    }
+
+    .plato-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .plato-precio {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #ffca28;
+    }
+
+    .btn-agregar {
+        background: rgba(255, 202, 40, 0.15);
+        color: #ffca28;
+        border: 1px solid #ffca28;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .btn-agregar:hover {
+            background: #ffca28;
+            color: #000;
+        }
+
+    /* Carrito Flotante */
+    .carrito-panel {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 350px;
+        background: #141824;
+        border: 2px solid #ffca28;
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        z-index: 1000;
+    }
+
+    .carrito-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        color: #ffca28;
+        font-weight: 700;
+    }
+
+    .carrito-items {
+        max-height: 180px;
+        overflow-y: auto;
+        margin-bottom: 12px;
+    }
+
+    .carrito-item {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+        border-bottom: 1px dashed #2a2f3d;
+        padding-bottom: 4px;
+    }
+
+    .btn-ordenar {
+        width: 100%;
+        background: linear-gradient(135deg, #ffca28 0%, #ffa000 100%);
+        color: #000;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 800;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+        .btn-ordenar:hover {
+            background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
+        }
+
+    .select-custom {
+        width: 100%;
+        background: #0d111a;
+        color: #fff;
+        border: 1px solid #2a2f3d;
+        padding: 8px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="menu-header">
+    <h1>Pedidos</h1>
+    <p>Explora nuestros platillos, bebidas y postres</p>
+</div>
+
+<!-- Filtro de Categorías -->
+<div class="categorias-nav">
+    <button class="btn-cat active" onclick="filtrar('todos')">🍽️ Todos</button>
+    <button class="btn-cat" onclick="filtrar('1')">🦐 Mariscos</button>
+    <button class="btn-cat" onclick="filtrar('2')">🐟 Pescados</button>
+    <button class="btn-cat" onclick="filtrar('3')">🍹 Bebidas</button>
+    <button class="btn-cat" onclick="filtrar('4')">🍰 Postres</button>
+    <button class="btn-cat" onclick="filtrar('5')">🍝 Pastas</button>
+</div>
+
+<!-- Grid de Platillos Cargados desde la BD -->
+<div class="grid-menu" id="menu-container">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var plato in Model)
+        {
+            // Validaciones seguras para cualquier tipo de dato
+            var precioValor = Convert.ToDecimal(plato.Precio);
+            var precioFormat = string.Format("{0:N0}", precioValor);
+            var nombreLimpio = HttpUtility.JavaScriptStringEncode(plato.Nombre ?? "");
+            var descripcionText = string.IsNullOrEmpty(plato.Descripcion) ? "Sin descripción" : plato.Descripcion;
+
+<div class="card-plato" data-cat="@plato.IdCategoria">
+    <div>
+        <div class="plato-titulo">@plato.Nombre</div>
+        <div class="plato-desc">@descripcionText</div>
+    </div>
+    <div class="plato-footer">
+        <span class="plato-precio">₡ @precioFormat</span>
+        <button class="btn-agregar" onclick="agregarAlCarrito(@plato.IdPlato, '@nombreLimpio', @precioValor)">
+            + Agregar
+        </button>
+    </div>
+</div> }
+            }
+            else
+            {
+<p style="grid-column: 1/-1; text-align: center; color: #8c97ab; padding: 40px;">
+    No hay platillos disponibles en el menú por el momento.
+</p>}
+</div>
+
+<!-- Carrito de Compras -->
+<div class="carrito-panel">
+    <div class="carrito-header">
+        <span>🛒 Tu Pedido</span>
+        <span id="total-txt">₡ 0</span>
+    </div>
+
+    <!-- Cargar Cliente vía ViewBag -->
+    @if (ViewBag.Clientes != null)
+    {
+@Html.DropDownList("selectCliente", (SelectList)ViewBag.Clientes, "-- Seleccionar Cliente (Opcional) --", new { @class = "select-custom", @id = "selectCliente" }) }
+            else
+            {
+<select id="selectCliente" class="select-custom">
+    <option value="">-- Sin Cliente --</option>
+</select>}
+
+    <!-- Cargar Mesas vía ViewBag -->
+    <select id="selectMesa" class="select-custom">
+        <option value="">-- Seleccionar Mesa --</option>
+        @if (ViewBag.Mesas != null)
+        {
+            var mesas = ViewBag.Mesas as IEnumerable<dynamic>;
+            if (mesas != null)
+            {
+                foreach (var mesa in mesas)
+                {
+<option value="@mesa.IdMesa">Mesa #@mesa.IdMesa (@mesa.Estado)</option>}
+                }
+            }
+    </select>
+
+    <div class="carrito-items" id="carrito-items">
+        <p style="text-align:center; color:#6c757d; font-size:0.85rem;">Carrito vacío</p>
+    </div>
+
+    <button class="btn-ordenar" onclick="enviarPedido()">⚡ Ordenar Ahora</button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    let carrito = [];
+
+    function filtrar(categoria) {
+        $('.btn-cat').removeClass('active');
+        $(event.target).addClass('active');
+
+        if (categoria === 'todos') {
+            $('.card-plato').show();
+        } else {
+            $('.card-plato').hide();
+            $('.card-plato[data-cat="' + categoria + '"]').show();
+        }
+    }
+
+    function agregarAlCarrito(id, nombre, precio) {
+        const existe = carrito.find(item => item.id === id);
+        if (existe) {
+            existe.cantidad++;
+        } else {
+            carrito.push({ id: id, nombre: nombre, precio: precio, cantidad: 1 });
+        }
+        renderCarrito();
+    }
+
+    function renderCarrito() {
+        const contenedor = $('#carrito-items');
+        contenedor.empty();
+
+        if (carrito.length === 0) {
+            contenedor.html('<p style="text-align:center; color:#6c757d; font-size:0.85rem;">Carrito vacío</p>');
+            $('#total-txt').text('₡ 0');
+            return;
+        }
+
+        let total = 0;
+        carrito.forEach(item => {
+            const subtotal = item.precio * item.cantidad;
+            total += subtotal;
+
+            contenedor.append(`
+                <div class="carrito-item">
+                    <span>${item.cantidad}x ${item.nombre}</span>
+                    <span>₡ ${subtotal.toLocaleString()}</span>
+                </div>
+            `);
+        });
+
+        $('#total-txt').text('₡ ' + total.toLocaleString());
+    }
+
+    function enviarPedido() {
+        const idMesa = $('#selectMesa').val();
+        const idCliente = $('#selectCliente').val();
+
+        if (carrito.length === 0) {
+            alert('Por favor agrega al menos un producto al carrito.');
+            return;
+        }
+
+        const dataPedido = {
+            IdCliente: idCliente ? parseInt(idCliente) : null,
+            IdMesa: idMesa ? parseInt(idMesa) : null,
+            TipoPedido: "Local",
+            Detalles: carrito.map(item => ({
+                IdPlato: item.id,
+                Cantidad: item.cantidad,
+                PrecioUnitario: item.precio
+            }))
+        };
+
+        $.ajax({
+            url: '@Url.Action("GuardarPedido", "Pedidos")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(dataPedido),
+            success: function (res) {
+                if (res.success) {
+                    alert('¡Pedido #' + res.idPedido + ' guardado exitosamente!');
+                    carrito = [];
+                    renderCarrito();
+                } else {
+                    alert('Error: ' + res.message);
+                }
+            },
+            error: function () {
+                alert('Ocurrió un error al procesar el pedido.');
+            }
+        });
+    }
+</script>

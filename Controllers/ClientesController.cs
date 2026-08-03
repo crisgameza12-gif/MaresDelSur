@@ -8,6 +8,7 @@ using System.Web;
 using System.Web.Mvc;
 using MaresdelSurWeb;
 
+
 namespace MaresdelSurWeb.Controllers
 {
     public class ClientesController : Controller
@@ -46,7 +47,7 @@ namespace MaresdelSurWeb.Controllers
         // más detalles, vea https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        
+
         public ActionResult Create([Bind(Include = "IdCliente,Cedula,Nombre,Apellidos,Telefono,Correo,Direccion,Estado")] Cliente cliente)
         {
             if (ModelState.IsValid)
@@ -56,12 +57,16 @@ namespace MaresdelSurWeb.Controllers
 
                 db.Clientes.Add(cliente);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+
+                // Asignamos el mensaje de éxito para que aparezca en la vista
+                TempData["MensajeExito"] = "¡Cliente registrado con éxito!";
+
+                // Recargamos la misma vista limpia de creación
+                return RedirectToAction("Create");
             }
 
             return View(cliente);
         }
-
         // GET: Clientes/Edit/5
         public ActionResult Edit(int? id)
         {

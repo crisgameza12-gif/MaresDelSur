@@ -1,0 +1,114 @@
+﻿@model MaresdelSurWeb.Factura
+
+@{
+    ViewBag.Title = "Detalles de Factura";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .contenedor {
+        max-width: 700px;
+        margin: 40px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        color: #FFD54A;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    dl.dl-horizontal dt {
+        color: #FFD54A;
+        float: left;
+        width: 180px;
+        overflow: hidden;
+        clear: left;
+        text-align: right;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-bottom: 15px;
+    }
+
+    dl.dl-horizontal dd {
+        margin-left: 200px;
+        margin-bottom: 15px;
+        color: #e0e0e0;
+    }
+
+    .acciones-btn {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .btnEditar {
+        background: #2196F3;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    .btnVolver {
+        color: #d6d6d6;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .btnVolver:hover {
+            color: #FFD54A;
+        }
+</style>
+
+<div class="contenedor">
+    <h2>👁️ Detalles de la Factura</h2>
+
+    <div>
+        <dl class="dl-horizontal">
+            <dt>@Html.DisplayNameFor(model => model.NumeroFactura):</dt>
+            <dd>@Html.DisplayFor(model => model.NumeroFactura)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.FechaFactura):</dt>
+            <dd>@Html.DisplayFor(model => model.FechaFactura)</dd>
+
+            <dt>Cliente:</dt>
+            <dd>@(Model.Cliente != null ? Model.Cliente.Cedula : "N/A")</dd>
+
+            <dt>Método de Pago:</dt>
+            <dd>@(Model.MetodosPago != null ? Model.MetodosPago.NombreMetodo : "N/A")</dd>
+
+            <dt>Atendido por:</dt>
+            <dd>@(Model.Usuario != null ? Model.Usuario.Nombre : "N/A")</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Subtotal):</dt>
+            <dd>₡@Html.DisplayFor(model => model.Subtotal)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.IVA):</dt>
+            <dd>₡@Html.DisplayFor(model => model.IVA)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Descuento):</dt>
+            <dd>₡@Html.DisplayFor(model => model.Descuento)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Total):</dt>
+            <dd><strong style="color: #00ff66;">₡@Html.DisplayFor(model => model.Total)</strong></dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Estado):</dt>
+            <dd>@Html.DisplayFor(model => model.Estado)</dd>
+        </dl>
+    </div>
+
+    <div class="acciones-btn">
+        @Html.ActionLink("✏ Editar", "Edit", new { id = Model.IdFactura }, new { @class = "btnEditar" })
+        @Html.ActionLink("← Volver a la lista", "Index", null, new { @class = "btnVolver" })
+    </div>
+</div>

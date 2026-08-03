@@ -1,0 +1,167 @@
+﻿@model MaresdelSurWeb.Factura
+
+@{
+    ViewBag.Title = "Editar Factura";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .contenedor {
+        max-width: 750px;
+        margin: 40px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        color: #FFD54A;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        color: #FFD54A;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        background: #2b2b2b;
+        border: 1px solid #444;
+        color: white;
+        border-radius: 8px;
+    }
+
+    .btnGuardar {
+        background: #2196F3;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        transition: .3s;
+        margin-top: 10px;
+    }
+
+        .btnGuardar:hover {
+            opacity: .85;
+        }
+
+    .btnVolver {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #d6d6d6;
+        text-decoration: none;
+    }
+
+        .btnVolver:hover {
+            color: #FFD54A;
+        }
+</style>
+
+<div class="contenedor">
+    <h2>✏️ Editar Factura</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => model.IdFactura)
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.NumeroFactura, "Número de Factura")
+                @Html.EditorFor(model => model.NumeroFactura, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.NumeroFactura, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdPedido, "Pedido Asociado")
+                @Html.DropDownList("IdPedido", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.IdPedido, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdCliente, "Cliente")
+                @Html.DropDownList("IdCliente", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.IdCliente, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdUsuario, "Usuario (Cajero/Mesero)")
+                @Html.DropDownList("IdUsuario", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.IdUsuario, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdMetodoPago, "Método de Pago")
+                @Html.DropDownList("IdMetodoPago", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.IdMetodoPago, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.FechaFactura, "Fecha de Factura")
+                @Html.EditorFor(model => model.FechaFactura, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.FechaFactura, "", new { @class = "text-danger" })
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex:1;">
+                    @Html.LabelFor(model => model.Subtotal)
+                    @Html.EditorFor(model => model.Subtotal, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Subtotal, "", new { @class = "text-danger" })
+                </div>
+                <div class="form-group" style="flex:1;">
+                    @Html.LabelFor(model => model.IVA)
+                    @Html.EditorFor(model => model.IVA, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.IVA, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex:1;">
+                    @Html.LabelFor(model => model.Descuento)
+                    @Html.EditorFor(model => model.Descuento, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Descuento, "", new { @class = "text-danger" })
+                </div>
+                <div class="form-group" style="flex:1;">
+                    @Html.LabelFor(model => model.Total)
+                    @Html.EditorFor(model => model.Total, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Total, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Estado)
+                @Html.EditorFor(model => model.Estado, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Estado, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Guardar Cambios" class="btnGuardar" />
+            </div>
+        </div>
+    }
+
+    <div>
+        @Html.ActionLink("← Volver a la lista", "Index", null, new { @class = "btnVolver" })
+    </div>
+</div>

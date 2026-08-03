@@ -1,97 +1,147 @@
 ﻿@model MaresdelSurWeb.Usuario
 
 @{
-    ViewBag.Title = "Delete";
+    ViewBag.Title = "Eliminar Usuario";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>Delete</h2>
-
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>Usuario</h4>
-    <hr />
-    <dl class="dl-horizontal">
-        <dt>
-            @Html.DisplayNameFor(model => model.Nombre)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Nombre)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.Apellidos)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Apellidos)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.Correo)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Correo)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.Telefono)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Telefono)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.Usuario1)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Usuario1)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.Contrasena)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Contrasena)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.Estado)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Estado)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.FechaRegistro)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.FechaRegistro)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.Role.NombreRol)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Role.NombreRol)
-        </dd>
-
-    </dl>
-
-    @using (Html.BeginForm()) {
-        @Html.AntiForgeryToken()
-
-        <div class="form-actions no-color">
-            <input type="submit" value="Delete" class="btn btn-default" /> |
-            @Html.ActionLink("Back to List", "Index")
-        </div>
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #f1f1f1;
     }
+
+    .contenedor-principal {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .card-eliminar {
+        background: #141824;
+        border: 1px solid #ef4444;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    }
+
+    .card-header-custom {
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+    }
+
+        .card-header-custom h3 {
+            color: #ef4444;
+            margin: 0;
+            font-size: 24px;
+        }
+
+    .advertencia-texto {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid #ef4444;
+        color: #fca5a5;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .detalle-fila {
+        margin-bottom: 15px;
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 10px;
+    }
+
+    .detalle-label {
+        font-size: 13px;
+        color: #a0aabe;
+        font-weight: 600;
+        display: block;
+    }
+
+    .detalle-valor {
+        font-size: 15px;
+        color: #fff;
+        margin-top: 4px;
+        display: block;
+    }
+
+    .acciones-eliminar {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-eliminar {
+        background: #ef4444;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 15px;
+        flex: 1;
+        transition: background 0.2s;
+    }
+
+        .btn-eliminar:hover {
+            background: #dc2626;
+        }
+
+    .btn-volver {
+        background: transparent;
+        border: 1px solid #2a2f3d;
+        color: #a0aabe;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        text-align: center;
+    }
+
+        .btn-volver:hover {
+            border-color: #ffca28;
+            color: #ffca28;
+            text-decoration: none;
+        }
+</style>
+
+<div class="contenedor-principal">
+    <div class="card-eliminar">
+        <div class="card-header-custom">
+            <h3>⚠️ Eliminar Usuario</h3>
+        </div>
+
+        <div class="advertencia-texto">
+            ¿Estás seguro de que deseas eliminar este registro permanentemente?
+        </div>
+
+        <div class="detalle-fila">
+            <span class="detalle-label">Nombre completo:</span>
+            <span class="detalle-valor">@Model.Nombre @Model.Apellidos</span>
+        </div>
+
+        <div class="detalle-fila">
+            <span class="detalle-label">Nombre de usuario:</span>
+            <span class="detalle-valor">@Model.Usuario1</span>
+        </div>
+
+        <div class="detalle-fila">
+            <span class="detalle-label">Correo electrónico:</span>
+            <span class="detalle-valor">@Model.Correo</span>
+        </div>
+
+        <form action="/Usuarios/Delete/@Model.IdUsuario" method="post">
+            @Html.AntiForgeryToken()
+            <div class="acciones-eliminar">
+                <button type="submit" class="btn-eliminar">Sí, Eliminar</button>
+                <a href="/Usuarios/Index" class="btn-volver">Cancelar</a>
+            </div>
+        </form>
+    </div>
 </div>

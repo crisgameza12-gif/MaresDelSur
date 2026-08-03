@@ -1,0 +1,89 @@
+﻿@model MaresdelSurWeb.Plato
+
+@{ ViewBag.Title = "Eliminar Plato"; }
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+    body {
+        background-color: #0b0f19;
+        color: #e2e8f0;
+    }
+
+    .delete-card {
+        background-color: #121826;
+        border: 1px solid #dc2626;
+        border-radius: 16px;
+        padding: 2.5rem;
+        box-shadow: 0 0 25px rgba(220, 38, 38, 0.2);
+        max-width: 500px;
+        margin: 3rem auto;
+        text-align: center;
+    }
+
+    .delete-icon {
+        width: 70px;
+        height: 70px;
+        background-color: rgba(239, 68, 68, 0.15);
+        color: #ef4444;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem auto;
+        font-size: 2rem;
+    }
+
+    .plato-img-delete {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px solid #ef4444;
+        margin-bottom: 1rem;
+    }
+
+    .btn-red {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        color: #fff;
+        font-weight: 700;
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 1.5rem;
+    }
+
+    .btn-cancel {
+        background-color: #1e293b;
+        color: #94a3b8;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        text-decoration: none;
+    }
+</style>
+
+<div class="container">
+    <div class="delete-card">
+        <div class="delete-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h4 class="text-white fw-bold mb-2">¿Eliminar este platillo?</h4>
+        <p class="text-muted small mb-4">Esta acción removerá el plato del menú y eliminará la imagen asociada.</p>
+
+        @if (!string.IsNullOrEmpty(Model.Imagen))
+        {
+<img src="@Url.Content(Model.Imagen)" class="plato-img-delete" />}
+
+        <h5 class="text-warning fw-bold mb-1">@Model.Nombre</h5>
+        <p class="text-muted mb-3">Categoría: @Model.Categoria.Nombre | Precio: ₡@Model.Precio</p>
+
+        @using (Html.BeginForm())
+        {
+@Html.AntiForgeryToken()
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a href="@Url.Action("Index")" class="btn-cancel"><i class="fa-solid fa-arrow-left me-1"></i> Cancelar</a>
+                    <button type="submit" class="btn-red"><i class="fa-solid fa-trash me-1"></i> Confirmar Eliminación</button>
+                </div>}
+    </div>
+</div>

@@ -1,82 +1,153 @@
 ﻿@model IEnumerable<MaresdelSurWeb.Usuario>
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Lista de Usuarios";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>Index</h2>
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #f1f1f1;
+    }
 
-<p>
-    @Html.ActionLink("Create New", "Create")
-</p>
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.Nombre)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Apellidos)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Correo)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Telefono)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Usuario1)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Contrasena)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Estado)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.FechaRegistro)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Role.NombreRol)
-        </th>
-        <th></th>
-    </tr>
+    .contenedor-principal {
+        max-width: 1150px;
+        margin: 80px auto 40px auto; /* Margen superior ajustado para que no choque con el menú */
+        padding: 0 20px;
+    }
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Nombre)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Apellidos)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Correo)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Telefono)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Usuario1)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Contrasena)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Estado)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FechaRegistro)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Role.NombreRol)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.IdUsuario }) |
-            @Html.ActionLink("Details", "Details", new { id=item.IdUsuario }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.IdUsuario })
-        </td>
-    </tr>
-}
+    .card-tabla {
+        background: #141824;
+        border: 1px solid #ffca28;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        overflow-x: auto;
+    }
 
-</table>
+    .header-seccion {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 15px;
+    }
+
+        .header-seccion h3 {
+            color: #ffca28;
+            margin: 0;
+            font-size: 24px;
+        }
+
+    .btn-crear {
+        background: #ffca28;
+        color: #000;
+        padding: 10px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        transition: background 0.2s;
+        white-space: nowrap;
+    }
+
+        .btn-crear:hover {
+            background: #ffd54f;
+            color: #000;
+            text-decoration: none;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        white-space: nowrap;
+    }
+
+    th {
+        background: #0d111a;
+        color: #ffca28;
+        text-align: left;
+        padding: 14px 12px;
+        font-size: 14px;
+        border-bottom: 2px solid #2a2f3d;
+    }
+
+    td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #2a2f3d;
+        font-size: 14px;
+        color: #d1d5db;
+    }
+
+    tr:hover {
+        background: rgba(255, 202, 40, 0.03);
+    }
+
+    .acciones-links {
+        white-space: nowrap;
+    }
+
+        .acciones-links a {
+            color: #ffca28;
+            text-decoration: none;
+            margin-right: 8px;
+            margin-left: 8px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+            .acciones-links a:first-child {
+                margin-left: 0;
+            }
+
+            .acciones-links a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<div class="contenedor-principal">
+    <div class="card-tabla">
+        <div class="header-seccion">
+            <h3>👥 Gestión de Usuarios</h3>
+            @Html.ActionLink("➕ Nuevo Usuario", "Create", null, new { @class = "btn-crear" })
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rol</th>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Correo</th>
+                    <th>Usuario</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(item.Role != null ? item.Role.NombreRol : "Sin Rol")</td>
+                        <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Apellidos)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Correo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Usuario1)</td>
+                        <td>
+                            @(item.Estado ? "Activo" : "Inactivo")
+                        </td>
+                        <td class="acciones-links">
+                            @Html.ActionLink("Editar", "Edit", new { id = item.IdUsuario }) |
+                            @Html.ActionLink("Detalles", "Details", new { id = item.IdUsuario }) |
+                            @Html.ActionLink("Eliminar", "Delete", new { id = item.IdUsuario })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

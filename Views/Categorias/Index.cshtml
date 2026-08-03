@@ -1,0 +1,246 @@
+﻿@using System.Linq
+@model IEnumerable<MaresdelSurWeb.Categoria>
+
+@{
+    ViewBag.Title = "Gestión de Categorías";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #0d0d0d;
+        color: #f1f1f1;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .container-gestion {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .header-gestion {
+        margin-bottom: 30px;
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 15px;
+    }
+
+        .header-gestion h2 {
+            color: #ffca28;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    /* Panel Crear */
+    .card-custom {
+        background: #141824;
+        border: 1px solid #2a2f3d;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+    .card-title {
+        color: #ffca28;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        background: #0d111a;
+        border: 1px solid #2a2f3d;
+        color: #fff;
+        padding: 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+    }
+
+        .form-control-custom:focus {
+            border-color: #ffca28;
+            outline: none;
+        }
+
+    .btn-crear {
+        background: #ffca28;
+        color: #000;
+        font-weight: 700;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-crear:hover {
+            background: #ffd54f;
+        }
+
+    /* Tabla */
+    .table-custom {
+        width: 100%;
+        border-collapse: collapse;
+        background: #141824;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #2a2f3d;
+    }
+
+        .table-custom th {
+            background: #1b2030;
+            color: #ffca28;
+            padding: 14px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        .table-custom td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #2a2f3d;
+            color: #d1d5db;
+        }
+
+    .badge-activo {
+        background: rgba(40, 167, 69, 0.2);
+        color: #28a745;
+        border: 1px solid #28a745;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .badge-inactivo {
+        background: rgba(220, 53, 69, 0.2);
+        color: #dc3545;
+        border: 1px solid #dc3545;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .btn-estado {
+        background: transparent;
+        border: 1px solid;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.85rem;
+    }
+
+    .btn-desactivar {
+        color: #ff6b6b;
+        border-color: #ff6b6b;
+    }
+
+        .btn-desactivar:hover {
+            background: #ff6b6b;
+            color: #000;
+        }
+
+    .btn-activar {
+        color: #51cf66;
+        border-color: #51cf66;
+    }
+
+        .btn-activar:hover {
+            background: #51cf66;
+            color: #000;
+        }
+</style>
+
+<div class="container-gestion">
+    <div class="header-gestion">
+        <h2>📂 Gestión de Categorías</h2>
+    </div>
+
+    <!-- Formulario para Agregar Categoría -->
+    <div class="card-custom">
+        <div class="card-title">➕ Agregar Nueva Categoría</div>
+        @using (Html.BeginForm("Create", "Categorias", FormMethod.Post))
+        {
+@Html.AntiForgeryToken()
+                <div style="display: grid; grid-template-columns: 1fr 2fr 150px; gap: 15px; align-items: end;">
+                    <div>
+                        <label style="font-size: 0.85rem; color: #a0aabe; display:block; margin-bottom:5px;">Nombre:</label>
+                        <input type="text" name="Nombre" class="form-control-custom" placeholder="Ej: Entradas, Bebidas..." required />
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; color: #a0aabe; display:block; margin-bottom:5px;">Descripción:</label>
+                        <input type="text" name="Descripcion" class="form-control-custom" placeholder="Descripción opcional" />
+                    </div>
+                    <div>
+                        <button type="submit" class="btn-crear" style="width: 100%;">Guardar</button>
+                    </div>
+                </div>}
+    </div>
+
+    <!-- Tabla de Categorías Registradas -->
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th style="text-align: center;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var cat in Model)
+                {
+<tr>
+    <td><strong>#@cat.IdCategoria</strong></td>
+    <td style="color: #fff; font-weight: 600;">@cat.Nombre</td>
+    <td>@(string.IsNullOrEmpty(cat.Descripcion) ? "-" : cat.Descripcion)</td>
+    <td>
+        @if (cat.Activo)
+        {
+<span class="badge-activo">Activo</span> }
+                    else
+                    {
+<span class="badge-inactivo">Inactivo</span>}
+    </td>
+    <td style="text-align: center;">
+        <!-- Activar / Desactivar -->
+        @using (Html.BeginForm("CambiarEstado", "Categorias", FormMethod.Post, new { style = "display:inline;" }))
+        {
+@Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@cat.IdCategoria" /> if (cat.Activo)
+                                                {
+                        <button type="submit" class="btn-accion btn-desactivar" onclick="return confirm('¿Desactivar la categoría @cat.Nombre?')">
+                            🚫 Desactivar
+                        </button> }
+                                                else
+                                                {
+                        <button type="submit" class="btn-accion btn-activar">
+                            ✅ Activar
+                        </button>}
+                                            }
+
+        <!-- Eliminar Definitivamente -->
+        @using (Html.BeginForm("Delete", "Categorias", new { id = cat.IdCategoria }, FormMethod.Post, new { style = "display:inline;" }))
+        {
+@Html.AntiForgeryToken()
+                        <button type="submit" class="btn-accion btn-eliminar" onclick="return confirm('¿Eliminar permanentemente la categoría @cat.Nombre?')">
+                            🗑️ Eliminar
+                        </button>}
+    </td>
+</tr> }
+            }
+            else
+            {
+<tr>
+    <td colspan="5" style="text-align:center; color: #8c97ab; padding: 20px;">
+        No hay categorías registradas.
+    </td>
+</tr>            }
+        </tbody>
+    </table>
+</div>

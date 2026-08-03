@@ -1,0 +1,158 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard Principal";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #f1f1f1;
+    }
+
+    .contenedor-dashboard {
+        max-width: 1200px;
+        margin: 80px auto 40px auto;
+        padding: 0 20px;
+    }
+
+    .titulo-dashboard {
+        color: #ffca28;
+        font-size: 26px;
+        margin-bottom: 25px;
+        font-weight: 700;
+    }
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .kpi-card {
+        background: #141824;
+        border: 1px solid #ffca28;
+        border-radius: 16px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        transition: transform 0.2s;
+    }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+        }
+
+    .kpi-icon {
+        font-size: 24px;
+        color: #ffca28;
+        margin-bottom: 8px;
+    }
+
+    .kpi-value {
+        font-size: 26px;
+        font-weight: bold;
+        color: #fff;
+        margin-bottom: 4px;
+    }
+
+    .kpi-label {
+        font-size: 13px;
+        color: #a0aabe;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .chart-card {
+        background: #141824;
+        border: 1px solid #ffca28;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .chart-header {
+        color: #ffca28;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .chart-container {
+        position: relative;
+        height: 320px;
+        width: 100%;
+    }
+</style>
+
+<div class="contenedor-dashboard">
+    <h2 class="titulo-dashboard">Dashboard Principal</h2>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-icon">💰</div>
+            <div class="kpi-value">₡@ViewBag.TotalVentas</div>
+            <div class="kpi-label">Ventas Totales</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon">🛒</div>
+            <div class="kpi-value">@ViewBag.TotalPedidos</div>
+            <div class="kpi-label">Pedidos en Línea</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon">👥</div>
+            <div class="kpi-value">@ViewBag.TotalClientes</div>
+            <div class="kpi-label">Clientes Registrados</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon">🪑</div>
+            <div class="kpi-value">@ViewBag.TotalMesas</div>
+            <div class="kpi-label">Total Mesas</div>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <div class="chart-header">📈 Ventas Semanales</div>
+        <div class="chart-container">
+            <canvas id="ventasChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const ctx = document.getElementById('ventasChart').getContext('2d');
+
+        // Aquí inyectamos los datos reales calculados en el controlador
+        const datosReales = [@ViewBag.DatosVentas];
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
+                datasets: [{
+                    label: 'Ventas (₡)',
+                    data: datosReales, // <--- Conectado a la base de datos
+                    backgroundColor: '#ffca28',
+                    borderRadius: 6,
+                    maxBarThickness: 45
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#a0aabe' } },
+                    y: { grid: { color: '#2a2f3d' }, ticks: { color: '#a0aabe' } }
+                }
+            }
+        });
+    });
+</script>

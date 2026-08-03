@@ -1,91 +1,148 @@
 ﻿@model MaresdelSurWeb.Usuario
 
 @{
-    ViewBag.Title = "Details";
+    ViewBag.Title = "Detalles del Usuario";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>Details</h2>
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: #f1f1f1;
+    }
 
-<div>
-    <h4>Usuario</h4>
-    <hr />
-    <dl class="dl-horizontal">
-        <dt>
-            @Html.DisplayNameFor(model => model.Nombre)
-        </dt>
+    .contenedor-principal {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
 
-        <dd>
-            @Html.DisplayFor(model => model.Nombre)
-        </dd>
+    .card-detalles {
+        background: #141824;
+        border: 1px solid #ffca28;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Apellidos)
-        </dt>
+    .card-header-custom {
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+    }
 
-        <dd>
-            @Html.DisplayFor(model => model.Apellidos)
-        </dd>
+        .card-header-custom h3 {
+            color: #ffca28;
+            margin: 0;
+            font-size: 24px;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Correo)
-        </dt>
+    .detalle-fila {
+        margin-bottom: 15px;
+        border-bottom: 1px solid #2a2f3d;
+        padding-bottom: 10px;
+    }
 
-        <dd>
-            @Html.DisplayFor(model => model.Correo)
-        </dd>
+    .detalle-label {
+        font-size: 13px;
+        color: #a0aabe;
+        font-weight: 600;
+        display: block;
+    }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Telefono)
-        </dt>
+    .detalle-valor {
+        font-size: 15px;
+        color: #fff;
+        margin-top: 4px;
+        display: block;
+    }
 
-        <dd>
-            @Html.DisplayFor(model => model.Telefono)
-        </dd>
+    .acciones-detalles {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+    }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Usuario1)
-        </dt>
+    .btn-editar {
+        background: #ffca28;
+        color: #000;
+        padding: 12px 24px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        text-align: center;
+        flex: 1;
+    }
 
-        <dd>
-            @Html.DisplayFor(model => model.Usuario1)
-        </dd>
+        .btn-editar:hover {
+            background: #ffd54f;
+            color: #000;
+            text-decoration: none;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Contrasena)
-        </dt>
+    .btn-volver {
+        background: transparent;
+        border: 1px solid #2a2f3d;
+        color: #a0aabe;
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        text-align: center;
+    }
 
-        <dd>
-            @Html.DisplayFor(model => model.Contrasena)
-        </dd>
+        .btn-volver:hover {
+            border-color: #ffca28;
+            color: #ffca28;
+            text-decoration: none;
+        }
+</style>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Estado)
-        </dt>
+<div class="contenedor-principal">
+    <div class="card-detalles">
+        <div class="card-header-custom">
+            <h3>👁️ Detalles del Usuario</h3>
+        </div>
 
-        <dd>
-            @Html.DisplayFor(model => model.Estado)
-        </dd>
+        <div class="detalle-fila">
+            <span class="detalle-label">Rol asignado:</span>
+            <span class="detalle-valor">@(Model.Role != null ? Model.Role.NombreRol : "Sin Rol")</span>
+        </div>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.FechaRegistro)
-        </dt>
+        <div class="detalle-fila">
+            <span class="detalle-label">Nombre completo:</span>
+            <span class="detalle-valor">@Model.Nombre @Model.Apellidos</span>
+        </div>
 
-        <dd>
-            @Html.DisplayFor(model => model.FechaRegistro)
-        </dd>
+        <div class="detalle-fila">
+            <span class="detalle-label">Correo electrónico:</span>
+            <span class="detalle-valor">@Model.Correo</span>
+        </div>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Role.NombreRol)
-        </dt>
+        <div class="detalle-fila">
+            <span class="detalle-label">Teléfono:</span>
+            <span class="detalle-valor">@Model.Telefono</span>
+        </div>
 
-        <dd>
-            @Html.DisplayFor(model => model.Role.NombreRol)
-        </dd>
+        <div class="detalle-fila">
+            <span class="detalle-label">Nombre de usuario:</span>
+            <span class="detalle-valor">@Model.Usuario1</span>
+        </div>
 
-    </dl>
+        <div class="detalle-fila">
+            <span class="detalle-label">Estado:</span>
+            <span class="detalle-valor">@(Model.Estado ? "Activo" : "Inactivo")</span>
+        </div>
+
+        <div class="detalle-fila">
+            <span class="detalle-label">Fecha de registro:</span>
+            <span class="detalle-valor">@Model.FechaRegistro</span>
+        </div>
+
+        <div class="acciones-detalles">
+            @Html.ActionLink("Editar", "Edit", new { id = Model.IdUsuario }, new { @class = "btn-editar" })
+            @Html.ActionLink("Regresar", "Index", null, new { @class = "btn-volver" })
+        </div>
+    </div>
 </div>
-<p>
-    @Html.ActionLink("Edit", "Edit", new { id = Model.IdUsuario }) |
-    @Html.ActionLink("Back to List", "Index")
-</p>

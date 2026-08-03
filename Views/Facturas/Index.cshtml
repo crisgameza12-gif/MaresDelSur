@@ -1,0 +1,161 @@
+﻿@model IEnumerable<MaresdelSurWeb.Factura>
+
+@{
+    ViewBag.Title = "Gestión de Facturas";
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .contenedor {
+        max-width: 1300px;
+        margin: 40px auto;
+        background: #1b1b1b;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,.6);
+    }
+
+    h2 {
+        color: #FFD54A;
+        text-align: center;
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .subtitulo {
+        text-align: center;
+        color: #d6d6d6;
+        margin-bottom: 35px;
+        font-style: italic;
+    }
+
+    .btnNueva {
+        display: inline-block;
+        background: #FFD54A;
+        color: #111;
+        text-decoration: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-weight: bold;
+        margin-bottom: 25px;
+        transition: .3s;
+    }
+
+        .btnNueva:hover {
+            background: #ffe57f;
+            transform: translateY(-3px);
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #FFD54A;
+    }
+
+        thead th {
+            color: #111;
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+    tbody tr {
+        background: #2b2b2b;
+        transition: .3s;
+    }
+
+        tbody tr:hover {
+            background: #363636;
+        }
+
+    tbody td {
+        color: white;
+        text-align: center;
+        padding: 14px;
+        border-bottom: 1px solid #444;
+        font-size: 14px;
+    }
+
+    .text-total {
+        color: #00ff66;
+        font-weight: bold;
+    }
+
+    .acciones a {
+        text-decoration: none;
+        color: white;
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin: 0 2px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .editar {
+        background: #2196F3;
+    }
+
+    .detalle {
+        background: #4CAF50;
+    }
+
+    .eliminar {
+        background: #E53935;
+    }
+
+    .acciones a:hover {
+        opacity: .85;
+    }
+</style>
+
+<div class="contenedor">
+    <h2>📄 Control de Facturas</h2>
+    <p class="subtitulo">Registro y administración de comprobantes de pago de Mares del Sur</p>
+
+    <p>
+        @Html.ActionLink("+ Nueva Factura", "Create", null, new { @class = "btnNueva" })
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nº Factura</th>
+                <th>Fecha</th>
+                <th>Cliente (Cédula)</th>
+                <th>Método Pago</th>
+                <th>Atendido por</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong style="color: #FFD54A;">@Html.DisplayFor(modelItem => item.NumeroFactura)</strong></td>
+                    <td>@Html.DisplayFor(modelItem => item.FechaFactura)</td>
+                    <td>@(item.Cliente != null ? item.Cliente.Cedula : "N/A")</td>
+                    <td>@(item.MetodosPago != null ? item.MetodosPago.NombreMetodo : "N/A")</td>
+                    <td>@(item.Usuario != null ? item.Usuario.Nombre : "N/A")</td>
+                    <td><span class="text-total">₡@Html.DisplayFor(modelItem => item.Total)</span></td>
+                    <td>@Html.DisplayFor(modelItem => item.Estado)</td>
+                    <td class="acciones">
+                        @Html.ActionLink("✏", "Edit", new { id = item.IdFactura }, new { @class = "editar", title = "Editar" })
+                        @Html.ActionLink("👁", "Details", new { id = item.IdFactura }, new { @class = "detalle", title = "Detalles" })
+                        @Html.ActionLink("🗑", "Delete", new { id = item.IdFactura }, new { @class = "eliminar", title = "Eliminar" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
