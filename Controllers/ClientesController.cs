@@ -52,16 +52,16 @@ namespace MaresdelSurWeb.Controllers
         {
             if (ModelState.IsValid)
             {
-                // 💡 Asignamos la fecha actual antes de guardar
+                
                 cliente.FechaRegistro = DateTime.Now;
 
                 db.Clientes.Add(cliente);
                 db.SaveChanges();
 
-                // Asignamos el mensaje de éxito para que aparezca en la vista
+                
                 TempData["MensajeExito"] = "¡Cliente registrado con éxito!";
 
-                // Recargamos la misma vista limpia de creación
+                
                 return RedirectToAction("Create");
             }
 
@@ -126,18 +126,18 @@ namespace MaresdelSurWeb.Controllers
                     return HttpNotFound();
                 }
 
-                // 1. Obtener los IDs de los pedidos de este cliente (Corregido a .Select(p => p.Id))
+               
                 var idsPedidos = db.Pedidos.Where(p => p.IdCliente == id).Select(p => p.IdPedido).ToList();
 
-                // 2. Buscar y eliminar los Detalles de Pedido
+                
                 var detallesRelacionados = db.DetallePedidoes.Where(d => idsPedidos.Contains(d.IdPedido)).ToList();
                 if (detallesRelacionados.Any())
                 {
                     db.DetallePedidoes.RemoveRange(detallesRelacionados);
-                    db.SaveChanges(); // Guardar cambios para liberar los pedidos
+                    db.SaveChanges();
                 }
 
-                // 3. Buscar y eliminar los Pedidos del cliente
+                
                 var pedidosRelacionados = db.Pedidos.Where(p => p.IdCliente == id).ToList();
                 if (pedidosRelacionados.Any())
                 {

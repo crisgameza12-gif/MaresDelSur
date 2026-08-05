@@ -7,11 +7,99 @@
     <title>@ViewBag.Title - Mi aplicación ASP.NET</title>
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
+
+    
+    <style>
+        .menu-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+            float: left;
+            margin-right: 15px;
+        }
+
+            .menu-toggle .bar {
+                display: block;
+                width: 25px;
+                height: 3px;
+                background-color: #ffffff;
+                border-radius: 2px;
+                transition: 0.3s;
+            }
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 300px;
+            height: 100%;
+            background-color: #121212;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.7);
+            transition: left 0.3s ease-in-out;
+            z-index: 9999;
+            padding-top: 60px;
+            overflow-y: auto;
+        }
+
+            .side-menu.active {
+                left: 0;
+            }
+
+            .side-menu .close-btn {
+                position: absolute;
+                top: 15px;
+                right: 20px;
+                background: none;
+                border: none;
+                color: #fff;
+                font-size: 24px;
+                cursor: pointer;
+            }
+
+            .side-menu ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+                .side-menu ul li a {
+                    display: block;
+                    padding: 12px 25px;
+                    color: #ffffff;
+                    text-decoration: none;
+                    font-size: 15px;
+                    transition: background 0.2s;
+                }
+
+                    .side-menu ul li a:hover {
+                        background-color: #2a2a2a;
+                        color: #ff9900;
+                    }
+    </style>
 </head>
 <body>
     <div class="navbar navbar-inverse navbar-fixed-top">
         <div class="container">
             <div class="navbar-header">
+
+                @{
+                    int? rolSession = Session["Rol"] as int?;
+                }
+
+                <!-- Botón hamburguesa visible solo para Administrador (1) o Empleado (2) -->
+                @if (rolSession.HasValue && (rolSession.Value == 1 || rolSession.Value == 2))
+                {
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                }
+
                 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
@@ -28,32 +116,31 @@
                     <li>@Html.ActionLink("Registrarse", "Create", "Clientes")</li>
                     <li>@Html.ActionLink("Menú Digital", "Menu", "MenuDigital")</li>
                     <li>@Html.ActionLink("Reservaciones", "Create", "Reservaciones")</li>
-
-                    @{ // Obtenemos el IdRol guardado en la sesión al iniciar sesión
-                        int? rolId = Session["Rol"] as int?; }
-
-                    @* Opciones visibles SOLAMENTE para Administrador (ej. ID 1) o Empleado (ej. ID 2) *@
-                    @if (rolId.HasValue && (rolId.Value == 1 || rolId.Value == 2))
-                    {
-                        <
-                        <li>@Html.ActionLink("Mesas", "Index", "Mesas")</li>
-                        <li>@Html.ActionLink("Clientes", "Index", "Clientes")</li>
-                        <li>@Html.ActionLink("Pedidos", "Menu", "Pedidos")</li>
-                        <li>@Html.ActionLink("Categorias", "Index", "Categorias")</li>
-                        <li>@Html.ActionLink("Platos", "Index", "Platos")</li>
-                        <li>@Html.ActionLink("Metodos de pago", "Index", "MetodosPago")</li>
-                        <li>@Html.ActionLink("Facturacion", "Index", "Facturas")</li>
-                        <li>@Html.ActionLink("Agregar nuevo usuario", "Create", "Usuarios")</li>
-                        <li>@Html.ActionLink("Dashboard", "Index", "Dashboard")</li>
-
-
-                    }
-
-
                 </ul>
             </div>
         </div>
     </div>
+
+    
+    @if (rolSession.HasValue && (rolSession.Value == 1 || rolSession.Value == 2))
+    {
+        <nav class="side-menu" id="sideMenu">
+            <button type="button" class="close-btn" id="closeMenu">&times;</button>
+            <ul>
+                <li class="dropdown-header" style="padding: 10px 25px; color: #888; font-weight: bold;">PANEL DE CONTROL</li>
+                <li>@Html.ActionLink("Mesas", "Index", "Mesas")</li>
+                <li>@Html.ActionLink("Clientes", "Index", "Clientes")</li>
+                <li>@Html.ActionLink("Pedidos", "Menu", "Pedidos")</li>
+                <li>@Html.ActionLink("Categorias", "Index", "Categorias")</li>
+                <li>@Html.ActionLink("Platos", "Index", "Platos")</li>
+                <li>@Html.ActionLink("Metodos de pago", "Index", "MetodosPago")</li>
+                <li>@Html.ActionLink("Facturacion", "Index", "Facturas")</li>
+                <li>@Html.ActionLink("Agregar nuevo usuario", "Create", "Usuarios")</li>
+                <li>@Html.ActionLink("Dashboard", "Index", "Dashboard")</li>
+                <li>@Html.ActionLink("Reservaciones", "Index", "Reservaciones")</li>
+            </ul>
+        </nav>
+    }
 
     <div class="container body-content">
         @RenderBody()
@@ -65,6 +152,35 @@
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const sideMenu = document.getElementById('sideMenu');
+            const closeMenu = document.getElementById('closeMenu');
+
+            if (menuToggle && sideMenu) {
+                menuToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    sideMenu.classList.toggle('active');
+                });
+
+                if (closeMenu) {
+                    closeMenu.addEventListener('click', () => {
+                        sideMenu.classList.remove('active');
+                    });
+                }
+
+                
+                document.addEventListener('click', (event) => {
+                    if (!sideMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                        sideMenu.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+
     @RenderSection("scripts", required: false)
 </body>
 </html>

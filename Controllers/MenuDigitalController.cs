@@ -6,7 +6,7 @@ using System.Web.Mvc;
 
 namespace MaresdelSurWeb.Controllers
 {
-[AllowAnonymous] // Permite el acceso público desde la web/QR sin autenticación
+[AllowAnonymous] 
 public class MenuDigitalController : Controller
 {
     private MaresDelSurDBEntities db = new MaresDelSurDBEntities();
@@ -51,18 +51,18 @@ public class MenuDigitalController : Controller
                 // 1. Crear la cabecera con los nombres exactos de tus columnas
                 var nuevoPedido = new Pedido
                 {
-                    FechaPedido = DateTime.Now,   // Mapeado a FechaPedido (datetime)
-                    TipoPedido = "En Línea",       // Mapeado a TipoPedido (varchar 20)
-                    Estado = "Pendiente",          // Mapeado a Estado (varchar 30)
+                    FechaPedido = DateTime.Now,   
+                    TipoPedido = "En Línea",      
+                    Estado = "Pendiente",          
                     Total = pedidoData.Items.Sum(i => i.Cantidad * i.PrecioUnitario),
-                    IdMesa = pedidoData.IdMesa     // Permite nulls si es a domicilio
+                    IdMesa = pedidoData.IdMesa    
                 };
 
-                // Se agrega a db.Pedidos (Plural)
+                
                 db.Pedidos.Add(nuevoPedido);
-                db.SaveChanges(); // Genera el IdPedido automáticamente
+                db.SaveChanges();
 
-                // 2. Guardar cada ítem en el Detalle del Pedido
+                
                 foreach (var item in pedidoData.Items)
                 {
                     var detalle = new DetallePedido
@@ -73,18 +73,18 @@ public class MenuDigitalController : Controller
                         PrecioUnitario = item.PrecioUnitario
                     };
 
-                        // Si en tu EDMX se genera sin 's', cámbialo por: db.DetallePedido.Add(detalle)
+                        
                         db.DetallePedidoes.Add(detalle);
                     }
 
                 db.SaveChanges();
-                transaction.Commit(); // Confirmamos la transacción en la BD
+                transaction.Commit(); 
 
                 return Json(new { success = true, message = "¡Pedido registrado con éxito!", idPedido = nuevoPedido.IdPedido });
             }
             catch (Exception ex)
             {
-                transaction.Rollback(); // Revertimos si hay algún fallo
+                transaction.Rollback(); 
                 return Json(new { success = false, message = "Error al guardar el pedido: " + ex.Message });
             }
         }

@@ -14,16 +14,16 @@ namespace MaresdelSurWeb.Controllers
         {
             // 1. Totales para las tarjetas KPI
             decimal totalVentas = db.Facturas.Any() ? db.Facturas.Sum(f => f.Total) : 0;
-            int totalPedidos = db.Pedidos.Count(); // <--- Agregamos los pedidos
+            int totalPedidos = db.Pedidos.Count(); 
             int totalClientes = db.Clientes.Count();
-            int totalMesas = db.Mesas.Count();     // <--- Mantenemos las mesas
+            int totalMesas = db.Mesas.Count();     
 
             ViewBag.TotalVentas = totalVentas.ToString("N0");
-            ViewBag.TotalPedidos = totalPedidos;   // <--- Enviamos pedidos a la vista
+            ViewBag.TotalPedidos = totalPedidos;  
             ViewBag.TotalClientes = totalClientes;
-            ViewBag.TotalMesas = totalMesas;       // <--- Enviamos mesas a la vista
+            ViewBag.TotalMesas = totalMesas;       
 
-            // 2. Consulta y cálculo real para las ventas de la semana (Gráfico)
+            
             var ventasPorDia = new decimal[7];
             var facturas = db.Facturas.ToList();
 

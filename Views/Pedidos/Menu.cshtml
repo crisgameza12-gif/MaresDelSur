@@ -219,30 +219,31 @@
     {
         foreach (var plato in Model)
         {
-            // Validaciones seguras para cualquier tipo de dato
             var precioValor = Convert.ToDecimal(plato.Precio);
             var precioFormat = string.Format("{0:N0}", precioValor);
             var nombreLimpio = HttpUtility.JavaScriptStringEncode(plato.Nombre ?? "");
             var descripcionText = string.IsNullOrEmpty(plato.Descripcion) ? "Sin descripción" : plato.Descripcion;
 
-<div class="card-plato" data-cat="@plato.IdCategoria">
-    <div>
-        <div class="plato-titulo">@plato.Nombre</div>
-        <div class="plato-desc">@descripcionText</div>
-    </div>
-    <div class="plato-footer">
-        <span class="plato-precio">₡ @precioFormat</span>
-        <button class="btn-agregar" onclick="agregarAlCarrito(@plato.IdPlato, '@nombreLimpio', @precioValor)">
-            + Agregar
-        </button>
-    </div>
-</div> }
-            }
-            else
-            {
-<p style="grid-column: 1/-1; text-align: center; color: #8c97ab; padding: 40px;">
-    No hay platillos disponibles en el menú por el momento.
-</p>}
+            <div class="card-plato" data-cat="@plato.IdCategoria">
+                <div>
+                    <div class="plato-titulo">@plato.Nombre</div>
+                    <div class="plato-desc">@descripcionText</div>
+                </div>
+                <div class="plato-footer">
+                    <span class="plato-precio">₡ @precioFormat</span>
+                    <button class="btn-agregar" onclick="agregarAlCarrito(@plato.IdPlato, '@nombreLimpio', @precioValor)">
+                        + Agregar
+                    </button>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p style="grid-column: 1/-1; text-align: center; color: #8c97ab; padding: 40px;">
+            No hay platillos disponibles en el menú por el momento.
+        </p>
+    }
 </div>
 
 <!-- Carrito de Compras -->
@@ -255,12 +256,14 @@
     <!-- Cargar Cliente vía ViewBag -->
     @if (ViewBag.Clientes != null)
     {
-@Html.DropDownList("selectCliente", (SelectList)ViewBag.Clientes, "-- Seleccionar Cliente (Opcional) --", new { @class = "select-custom", @id = "selectCliente" }) }
-            else
-            {
-<select id="selectCliente" class="select-custom">
-    <option value="">-- Sin Cliente --</option>
-</select>}
+        @Html.DropDownList("selectCliente", (SelectList)ViewBag.Clientes, "-- Seleccionar Cliente (Opcional) --", new { @class = "select-custom", @id = "selectCliente" })
+    }
+    else
+    {
+        <select id="selectCliente" class="select-custom">
+            <option value="">-- Sin Cliente --</option>
+        </select>
+    }
 
     <!-- Cargar Mesas vía ViewBag -->
     <select id="selectMesa" class="select-custom">
@@ -272,9 +275,10 @@
             {
                 foreach (var mesa in mesas)
                 {
-<option value="@mesa.IdMesa">Mesa #@mesa.IdMesa (@mesa.Estado)</option>}
+                    <option value="@mesa.IdMesa">Mesa #@mesa.IdMesa (@mesa.Estado)</option>
                 }
             }
+        }
     </select>
 
     <div class="carrito-items" id="carrito-items">
@@ -284,7 +288,10 @@
     <button class="btn-ordenar" onclick="enviarPedido()">⚡ Ordenar Ahora</button>
 </div>
 
+<!-- Scripts de jQuery y SweetAlert2 -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script>
     let carrito = [];
 
@@ -341,7 +348,14 @@
         const idCliente = $('#selectCliente').val();
 
         if (carrito.length === 0) {
-            alert('Por favor agrega al menos un producto al carrito.');
+            Swal.fire({
+                title: 'Carrito vacío',
+                text: 'Por favor agrega al menos un producto al carrito.',
+                icon: 'warning',
+                background: '#121212',
+                color: '#ffffff',
+                confirmButtonColor: '#f39c12'
+            });
             return;
         }
 
@@ -363,15 +377,39 @@
             data: JSON.stringify(dataPedido),
             success: function (res) {
                 if (res.success) {
-                    alert('¡Pedido #' + res.idPedido + ' guardado exitosamente!');
+                    Swal.fire({
+                        title: '¡Pedido Registrado!',
+                        text: '¡Pedido #' + res.idPedido + ' registrado con éxito!',
+                        icon: 'success',
+                        confirmButtonText: 'OK',
+                        background: '#121212',
+                        color: '#ffffff',
+                        confirmButtonColor: '#f39c12',
+                        iconColor: '#2ecc71'
+                    });
+
                     carrito = [];
                     renderCarrito();
                 } else {
-                    alert('Error: ' + res.message);
+                    Swal.fire({
+                        title: 'Error',
+                        text: res.message,
+                        icon: 'error',
+                        background: '#121212',
+                        color: '#ffffff',
+                        confirmButtonColor: '#f39c12'
+                    });
                 }
             },
             error: function () {
-                alert('Ocurrió un error al procesar el pedido.');
+                Swal.fire({
+                    title: 'Error de servidor',
+                    text: 'Ocurrió un error al procesar el pedido.',
+                    icon: 'error',
+                    background: '#121212',
+                    color: '#ffffff',
+                    confirmButtonColor: '#f39c12'
+                });
             }
         });
     }
