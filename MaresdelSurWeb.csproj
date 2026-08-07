@@ -311,16 +311,6 @@
     <Content Include="Views\Facturas\Edit.cshtml" />
     <Content Include="Views\Facturas\Index.cshtml" />
     <Content Include="Views\Dashboard\Index.cshtml" />
-    <Content Include="Views\Bitacoras\Create.cshtml" />
-    <Content Include="Views\Bitacoras\Delete.cshtml" />
-    <Content Include="Views\Bitacoras\Details.cshtml" />
-    <Content Include="Views\Bitacoras\Edit.cshtml" />
-    <Content Include="Views\Bitacoras\Index.cshtml" />
-    <Content Include="Views\Bitacoras1\Create.cshtml" />
-    <Content Include="Views\Bitacoras1\Delete.cshtml" />
-    <Content Include="Views\Bitacoras1\Details.cshtml" />
-    <Content Include="Views\Bitacoras1\Edit.cshtml" />
-    <Content Include="Views\Bitacoras1\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

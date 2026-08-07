@@ -1,6 +1,8 @@
 ﻿@model MaresdelSurWeb.Plato
 
-@{ ViewBag.Title = "Editar Plato"; }
+@{
+    ViewBag.Title = "Editar Plato";
+}
 
 <!-- FontAwesome para los iconos -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -108,17 +110,16 @@
             color: #fff;
         }
 </style>
-@using (Html.BeginForm("Create", "Platos", FormMethod.Post, new { enctype = "multipart/form-data" }))
 
-<div class="container">
-    <div class="form-card">
-        <h3 class="form-title mb-4"><i class="fa-solid fa-pen-to-square me-2"></i>Editar Plato</h3>
+@using (Html.BeginForm("Edit", "Platos", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.IdPlato)
+    @Html.HiddenFor(model => model.Imagen)
 
-        @using (Html.BeginForm("Edit", "Platos", FormMethod.Post, new { enctype = "multipart/form-data" }))
-        {
-            @Html.AntiForgeryToken()
-            @Html.HiddenFor(model => model.IdPlato)
-            @Html.HiddenFor(model => model.Imagen) <!-- Mantiene la ruta previa en el POST si no suben una nueva -->
+    <div class="container">
+        <div class="form-card">
+            <h3 class="form-title mb-4"><i class="fa-solid fa-pen-to-square me-2"></i>Editar Plato</h3>
 
             <div class="mb-3">
                 @Html.LabelFor(model => model.Nombre, "Nombre del Plato", new { @class = "form-label" })
@@ -143,18 +144,22 @@
                 @Html.LabelFor(model => model.Descripcion, "Descripción", new { @class = "form-label" })
                 @Html.TextAreaFor(model => model.Descripcion, new { @class = "form-control form-control-dark", rows = 3 })
                 @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger small" })
-            </div> <!-- Imagen Actual y Subida de Nueva -->
+            </div>
+
+            <!-- Imagen Actual y Subida de Nueva -->
             <div class="mb-4">
                 <label class="form-label d-block">Imagen del Plato</label>
                 <div class="d-flex align-items-center gap-3 img-container-dark">
                     @if (!string.IsNullOrEmpty(Model.Imagen))
                     {
-                        <img src="@Url.Content(Model.Imagen)" class="current-img" id="imgEditPreview" alt="@Model.Nombre" /> }
+                        <img src="@Url.Content(Model.Imagen)" class="current-img" id="imgEditPreview" alt="@Model.Nombre" />
+                    }
                     else
                     {
                         <div class="current-img d-flex align-items-center justify-content-center bg-dark text-muted" id="imgEditPreviewBox">
                             <i class="fa-solid fa-utensils fa-lg"></i>
-                        </div>}
+                        </div>
+                    }
                     <div class="flex-grow-1">
                         <small class="text-warning fw-bold d-block mb-1"><i class="fa-solid fa-upload me-1"></i>Reemplazar foto actual:</small>
                         <input type="file" name="imagenFile" class="form-control form-control-dark form-control-sm" accept="image/*" onchange="previewEditImage(event)" />
@@ -180,9 +185,10 @@
             <div class="d-flex justify-content-between align-items-center pt-2">
                 <a href="@Url.Action("Index")" class="btn-cancel"><i class="fa-solid fa-arrow-left me-1"></i> Cancelar</a>
                 <button type="submit" class="btn-gold"><i class="fa-solid fa-arrows-rotate me-1"></i> Actualizar Cambios</button>
-            </div>}
+            </div>
+        </div>
     </div>
-</div>
+}
 
 <script>
     function previewEditImage(event) {
@@ -190,7 +196,6 @@
         reader.onload = function () {
             var output = document.getElementById('imgEditPreview');
 
-            // Si antes no tenía foto y era un DIV, la reemplazamos con un Tag IMG dinámico
             if (!output) {
                 var box = document.getElementById('imgEditPreviewBox');
                 box.outerHTML = '<img src="' + reader.result + '" class="current-img" id="imgEditPreview" />';

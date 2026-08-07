@@ -148,6 +148,31 @@ namespace MaresdelSurWeb.Controllers
             db.SaveChanges();
             return RedirectToAction("Index");
         }
+        // POST: Usuarios/RecuperarContrasena
+        [HttpPost]
+        public JsonResult RecuperarContrasena(string dato)
+        {
+            try
+            {
+                // Buscamos si el usuario (Usuario1) o el correo coincide en la base de datos
+                var usuarioEncontrado = db.Usuarios.FirstOrDefault(u => u.Usuario1 == dato || u.Correo == dato);
+
+                if (usuarioEncontrado == null)
+                {
+                    return Json(new { success = false, message = "No se encontró ningún usuario registrado con ese nombre de usuario o correo." });
+                }
+
+                // Aquí puedes programar opcionalmente el envío de correo real usando System.Net.Mail
+                // si deseas enviarle su contraseña actual o un enlace de recuperación.
+
+                // Modificación temporal solo para pruebas locales:
+                return Json(new { success = true, message = "Tu contraseña es: " + usuarioEncontrado.Contrasena });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error interno del servidor: " + ex.Message });
+            }
+        }
 
         protected override void Dispose(bool disposing)
         {
@@ -157,5 +182,6 @@ namespace MaresdelSurWeb.Controllers
             }
             base.Dispose(disposing);
         }
+
     }
 }

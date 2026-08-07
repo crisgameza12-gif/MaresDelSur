@@ -169,19 +169,33 @@ namespace MaresdelSurWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
+            // 1. Buscar el plato que se quiere eliminar
             Plato plato = db.Platos.Find(id);
 
-            if (!string.IsNullOrEmpty(plato.Imagen))
+            if (plato != null)
             {
-                string rutaArchivo = Server.MapPath(plato.Imagen);
-                if (System.IO.File.Exists(rutaArchivo))
+                // 2. Eliminar primero los detalles de pedidos asociados para evitar conflicto de llave foránea
+                var detallesAsociados = db.DetallePedidoes.Where(d => d.IdPlato == id).ToList();
+                if (detallesAsociados.Any())
                 {
-                    System.IO.File.Delete(rutaArchivo);
+                    db.DetallePedidoes.RemoveRange(detallesAsociados);
                 }
+
+                // 3. Borrar la imagen física del servidor si existe
+                if (!string.IsNullOrEmpty(plato.Imagen))
+                {
+                    string rutaArchivo = Server.MapPath(plato.Imagen);
+                    if (System.IO.File.Exists(rutaArchivo))
+                    {
+                        System.IO.File.Delete(rutaArchivo);
+                    }
+                }
+
+                // 4. Remover el plato de la base de datos y guardar cambios
+                db.Platos.Remove(plato);
+                db.SaveChanges();
             }
 
-            db.Platos.Remove(plato);
-            db.SaveChanges();
             return RedirectToAction("Index");
         }
 
